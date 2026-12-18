@@ -112,10 +112,20 @@ quita esa palabra; si no, conviene dejarla.
 
 Si `agenda` queda vacío, los botones «Agenda una llamada» bajan al formulario.
 
-### 7. Precios · `src/lib/content.ts`
+### 7. Precios · listo, con una duda · `src/lib/content.ts`
 
-Los tres paquetes tienen el precio como espacio en blanco. Busca `PENDIENTE`
-en ese archivo.
+Ya están los dos paquetes (Diagnóstico US$490 y Motor de contenido US$990 al
+mes) y el paquete adicional de página web con sus dos formas de pago.
+
+Queda un `PENDIENTE` visible en la web, debajo de las dos opciones de página
+web: falta decir **qué cubre la cuota mensual** (hosting, dominio, cambios,
+soporte) y si la landing en cuotas tiene algún mínimo de permanencia. El
+mínimo de 12 meses solo está puesto en el sitio de hasta 5 secciones, que es
+donde lo decía tu lista.
+
+Una nota de redacción: tu lista decía «2 videos UGC con avatar». Como pediste
+que la web no hable de UGC, quedó escrito como **«2 videos con avatar al
+mes»**. Si prefieres otra palabra, dímela y la cambio.
 
 ### 8. El formulario · `src/app/api/contacto/route.ts`
 

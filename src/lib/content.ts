@@ -131,62 +131,87 @@ export const paquetes = {
   etiqueta: "Paquetes",
   titulo: "Cómo trabajar con ORVANTA",
   entrada:
-    "Tres formas de entrar, según en qué punto esté tu negocio. Los precios quedan como espacios para que los definas tú.",
+    "Dos formas de entrar, según en qué punto esté tu negocio. La página web se contrata aparte.",
   lista: [
     {
       clave: "diagnostico",
       nombre: "Diagnóstico",
       promesa: "Entender antes de invertir",
       descripcion:
-        "La investigación completa: mercado, competencia y cliente ideal, con conclusiones claras y una ruta recomendada. Sirve aunque después no produzcas con nosotros.",
+        "La investigación completa, con conclusiones claras y una ruta a 90 días. Sirve aunque después no produzcas con nosotros.",
+      precio: "US$490",
+      periodo: "en un solo pago",
       incluye: [
-        "Investigación de mercado y competencia",
-        "Análisis del cliente ideal",
-        "Informe con hallazgos y oportunidades",
-        "Sesión de presentación y recomendaciones",
+        "Análisis de la competencia",
+        "Perfil del cliente ideal",
+        "Embudo por etapas",
+        "3 ángulos de mensaje",
+        "Plan de 90 días",
       ],
-      precio: "PENDIENTE",
-      notaPrecio: "PENDIENTE: pago único / entrega estimada",
+      nota: "Si contratas el Motor de contenido dentro de los 30 días siguientes, estos US$490 se descuentan del primer mes.",
       destacado: false,
     },
     {
       clave: "motor",
       nombre: "Motor de contenido",
-      promesa: "Estrategia y producción continua",
+      promesa: "Producción mensual, con la estrategia por delante",
       descripcion:
-        "Diagnóstico más estrategia y embudo, y producción mensual de contenido con IA: imágenes y videos para anuncios alineados al plan.",
+        "La máquina andando: cada mes salen las piezas, alineadas al plan, y un reporte de qué pasó con ellas.",
+      precio: "US$990",
+      periodo: "al mes · mínimo 3 meses",
       incluye: [
-        "Todo lo del Diagnóstico",
-        "Estrategia, embudo y calendario",
-        "Producción mensual de contenido con IA",
-        "Imágenes y videos para anuncios",
-        "Revisión y ajustes periódicos",
+        "16 anuncios de imagen al mes",
+        "6 videos con IA al mes",
+        "2 videos con avatar al mes",
+        "Reporte mensual",
       ],
-      precio: "PENDIENTE",
-      notaPrecio: "PENDIENTE: mensual / volumen de piezas",
+      nota: "",
       destacado: true,
     },
-    {
-      clave: "sistema",
-      nombre: "Sistema completo",
-      promesa: "De la investigación a la pauta",
-      descripcion:
-        "El método entero funcionando: investigación, estrategia, producción y gestión de anuncios con optimización continua sobre datos reales.",
-      incluye: [
-        "Todo lo del Motor de contenido",
-        "Lanzamiento y gestión de anuncios",
-        "Pruebas de creativo y de público",
-        "Optimización y reportes",
-        "Acompañamiento estratégico",
-      ],
-      precio: "PENDIENTE",
-      notaPrecio: "PENDIENTE: mensual + inversión en pauta aparte",
-      destacado: false,
-    },
   ],
+  adicional: {
+    etiqueta: "Paquete adicional",
+    titulo: "Página web",
+    entrada:
+      "Se contrata aparte, con o sin los paquetes de arriba. Cada opción tiene dos formas de pago: todo de una, o una entrada más una cuota mensual.",
+    opciones: [
+      {
+        clave: "landing",
+        nombre: "Landing de una página",
+        resumen: "Una sola página para una oferta: un camino y un botón.",
+        formas: [
+          { clave: "unico", etiqueta: "Pago único", importe: "US$490", mensual: "", nota: "" },
+          {
+            clave: "cuotas",
+            etiqueta: "Entrada + mensualidad",
+            importe: "US$290",
+            mensual: "US$49 al mes",
+            nota: "",
+          },
+        ],
+      },
+      {
+        clave: "sitio",
+        nombre: "Sitio de hasta 5 secciones",
+        resumen: "Varias secciones para contar más: servicios, portafolio, preguntas.",
+        formas: [
+          { clave: "unico", etiqueta: "Pago único", importe: "US$990", mensual: "", nota: "" },
+          {
+            clave: "cuotas",
+            etiqueta: "Entrada + mensualidad",
+            importe: "US$590",
+            mensual: "US$79 al mes",
+            nota: "Mínimo 12 meses",
+          },
+        ],
+      },
+    ],
+    notaPendiente:
+      "PENDIENTE: di aquí qué cubre la cuota mensual (hosting, dominio, cambios, soporte) y si la landing en cuotas tiene algún mínimo de permanencia.",
+  },
   pieDePagina:
     "¿Ninguno encaja? También armamos alcances a medida. Cuéntanos tu caso en la llamada.",
-};
+} as const;
 
 export const preguntas = {
   etiqueta: "Preguntas frecuentes",

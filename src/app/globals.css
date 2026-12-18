@@ -506,3 +506,66 @@ body.pausado *::after {
     opacity: 0.22;
   }
 }
+
+/* Pared de metal cepillado detrás de los paquetes. Las dos primeras capas
+   son el cepillado; la tercera, el degradado de luz que recorre la plancha. */
+.pared-plata {
+  background:
+    repeating-linear-gradient(97deg, #ffffff0a 0 1px, transparent 1px 4px),
+    repeating-linear-gradient(97deg, #00000026 0 1px, transparent 1px 7px),
+    linear-gradient(
+      97deg,
+      #15171c 0%,
+      #2b2f38 17%,
+      #1a1d23 33%,
+      #383c46 51%,
+      #191c22 68%,
+      #2c303a 85%,
+      #14161b 100%
+    );
+}
+
+/* Vela los bordes contra el negro de la página y baja el brillo del centro,
+   para que el texto de encima conserve su contraste. */
+.pared-velo {
+  background:
+    radial-gradient(
+      150% 95% at 50% 45%,
+      #0303050d 0%,
+      #03030566 60%,
+      #030305c4 100%
+    ),
+    linear-gradient(
+      to bottom,
+      var(--color-void) 0%,
+      transparent 12%,
+      transparent 88%,
+      var(--color-void) 100%
+    );
+}
+
+@keyframes iso-parpadeo {
+  0%,
+  100% {
+    opacity: 0.07;
+  }
+  44% {
+    opacity: 0.22;
+  }
+  62% {
+    opacity: 0.12;
+  }
+}
+
+.iso-pared {
+  opacity: 0.07;
+  animation: iso-parpadeo 9s ease-in-out infinite;
+  will-change: opacity;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .iso-pared {
+    animation: none;
+    opacity: 0.16;
+  }
+}
