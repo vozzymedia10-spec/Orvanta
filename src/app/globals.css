@@ -1,26 +1,460 @@
 @import "tailwindcss";
 
+/* ============================================================
+   ORVANTA · Sistema de diseño
+   Negro, blanco, grises y azul eléctrico como único acento.
+   ============================================================ */
+
+@theme {
+  --color-void: #030305;
+  --color-carbon: #07080c;
+  --color-slate-deep: #0d0f16;
+  --color-line: #ffffff14;
+  --color-line-strong: #ffffff2e;
+  --color-ink: #f4f6fb;
+  --color-muted: #8e95a3;
+  --color-muted-soft: #7a8291;
+
+  --color-electric: #0b5fff;
+  --color-electric-bright: #3d8bff;
+  --color-electric-soft: #7fb2ff;
+
+  --font-display: var(--font-space-grotesk), ui-sans-serif, system-ui, sans-serif;
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-jetbrains), ui-monospace, SFMono-Regular, monospace;
+
+  --animate-drift: drift 18s ease-in-out infinite;
+  --animate-pulse-soft: pulse-soft 3.6s ease-in-out infinite;
+  --animate-scan: scan 7s linear infinite;
+}
+
+@keyframes drift {
+  0%, 100% { transform: translate3d(0, 0, 0) scale(1); }
+  50% { transform: translate3d(2%, -3%, 0) scale(1.06); }
+}
+
+@keyframes pulse-soft {
+  0%, 100% { opacity: 0.35; }
+  50% { opacity: 0.9; }
+}
+
+@keyframes scan {
+  0% { transform: translateY(-100%); }
+  100% { transform: translateY(100%); }
+}
+
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --radio: 18px;
+  color-scheme: dark;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+* {
+  border-color: var(--color-line);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  background-color: var(--color-void);
+  -webkit-tap-highlight-color: transparent;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background-color: var(--color-void);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  font-feature-settings: "ss01", "cv01";
+  overflow-x: clip;
+}
+
+::selection {
+  background: color-mix(in oklab, var(--color-electric) 70%, transparent);
+  color: #fff;
+}
+
+/* Scrollbar discreta */
+::-webkit-scrollbar { width: 10px; height: 10px; }
+::-webkit-scrollbar-track { background: var(--color-void); }
+::-webkit-scrollbar-thumb {
+  background: #ffffff1a;
+  border-radius: 999px;
+  border: 3px solid var(--color-void);
+}
+::-webkit-scrollbar-thumb:hover { background: #ffffff33; }
+
+/* ---------- Utilidades de marca ---------- */
+
+@utility glass {
+  background: linear-gradient(
+    160deg,
+    #ffffff0f 0%,
+    #ffffff05 38%,
+    #ffffff02 100%
+  );
+  border: 1px solid var(--color-line);
+  backdrop-filter: blur(14px) saturate(1.2);
+  -webkit-backdrop-filter: blur(14px) saturate(1.2);
+}
+
+@utility glass-strong {
+  background: linear-gradient(
+    160deg,
+    #ffffff18 0%,
+    #ffffff08 40%,
+    #0b5fff0a 100%
+  );
+  border: 1px solid var(--color-line-strong);
+  backdrop-filter: blur(18px) saturate(1.3);
+  -webkit-backdrop-filter: blur(18px) saturate(1.3);
+}
+
+@utility hairline {
+  border: 1px solid var(--color-line);
+}
+
+@utility text-balance-pretty {
+  text-wrap: balance;
+}
+
+@utility glow-electric {
+  box-shadow:
+    0 0 0 1px #0b5fff2e,
+    0 0 36px -10px #0b5fff80,
+    inset 0 1px 0 0 #ffffff1a;
+}
+
+@utility mono-label {
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--color-muted);
+}
+
+/* Degradado de texto blanco a gris para titulares.
+   Ojo: no combinar con text-shadow. El fondo recortado se pinta por debajo
+   de la sombra, y la sombra acaba tapando el degradado. Sobre el video van
+   titulares de color sólido. */
+@utility text-cinema {
+  background: linear-gradient(180deg, #ffffff 0%, #ffffff 42%, #9aa2b1 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+@utility text-electric-grad {
+  background: linear-gradient(100deg, #7fb2ff 0%, #0b5fff 55%, #7fb2ff 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Rejilla técnica de fondo */
+@utility grid-tech {
+  background-image:
+    linear-gradient(to right, #ffffff0a 1px, transparent 1px),
+    linear-gradient(to bottom, #ffffff0a 1px, transparent 1px);
+  background-size: 72px 72px;
+}
+
+/* ---------- Estado inicial de las entradas animadas ----------
+   Va en CSS, no en JavaScript: si GSAP escribiera estilos en línea antes
+   de que React hidrate, el servidor y el cliente no coincidirían. */
+
+[data-reveal] {
+  will-change: transform, opacity;
+}
+
+[data-reveal="arriba"] {
+  opacity: 0;
+  transform: translateY(44px);
+}
+[data-reveal="fade"] {
+  opacity: 0;
+}
+[data-reveal="escala"] {
+  opacity: 0;
+  transform: scale(0.94);
+}
+[data-reveal="desenfoque"] {
+  opacity: 0;
+  transform: translateY(24px);
+  filter: blur(14px);
+}
+[data-reveal="izquierda"] {
+  opacity: 0;
+  transform: translateX(-48px);
+}
+[data-reveal="derecha"] {
+  opacity: 0;
+  transform: translateX(48px);
+}
+
+/* Con movimiento reducido, todo visible */
+.no-anim [data-reveal] {
+  opacity: 1 !important;
+  transform: none !important;
+  filter: none !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-reveal] {
+    opacity: 1 !important;
+    transform: none !important;
+    filter: none !important;
+    will-change: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Anclas con offset para la navegación */
+section[id] {
+  scroll-margin-top: 96px;
+}
+
+/* ============================================================
+   El hero guiado por el scroll
+   ============================================================ */
+
+:root {
+  /* Sombra de texto sobre video: borde, halo medio y caída ancha. */
+  --tshadow: 0 1px 2px rgba(5, 5, 12, 0.95), 0 3px 12px rgba(5, 5, 12, 0.78),
+    0 10px 44px rgba(5, 5, 12, 0.8);
+}
+
+/* Velo base, siempre puesto: ningún frame queda crudo detrás del texto. */
+.velo-base {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse 120% 90% at 50% 45%, rgba(5, 5, 12, 0) 30%, rgba(5, 5, 12, 0.7) 100%),
+    linear-gradient(to bottom, rgba(5, 5, 12, 0.34), rgba(5, 5, 12, 0.14) 38%, rgba(5, 5, 12, 0.5));
+}
+
+.banda {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  opacity: 0;
+  pointer-events: none;
+  text-shadow: var(--tshadow);
+}
+
+/* Velo propio de cada banda: oscurece solo mientras su texto está puesto. */
+.banda::before {
+  content: "";
+  position: absolute;
+  inset: -4%;
+  pointer-events: none;
+  opacity: calc(0.25 + 0.75 * var(--k, 1));
+  background: radial-gradient(
+    ellipse 86% 70% at 50% 50%,
+    rgba(5, 5, 12, var(--velo, 0.66)) 0%,
+    rgba(5, 5, 12, calc(var(--velo, 0.66) * 0.72)) 48%,
+    rgba(5, 5, 12, 0) 78%
+  );
+}
+
+.banda > * {
+  position: relative;
+  z-index: 1;
+}
+
+/* Sin video no hay frame crudo que velar, y los velos pensados para el video
+   apagarían el fondo dibujado. Se aflojan mientras el archivo no exista. */
+.sin-video .velo-base {
+  opacity: 0.4;
+}
+
+.sin-video .banda::before {
+  opacity: calc((0.25 + 0.75 * var(--k, 1)) * 0.3);
+}
+
+/* Los botones sobre video no llevan sombra de texto: se leería como mugre. */
+.banda .cta a,
+.banda .cta button {
+  text-shadow: none;
+}
+
+/* Chip: respaldo pequeño para etiquetas y lecturas sobre el video. */
+.chip {
+  background: rgba(8, 8, 18, 0.55);
+  border: 1px solid rgba(96, 110, 150, 0.3);
+  border-radius: 10px;
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  text-shadow: 0 1px 3px rgba(5, 5, 12, 0.85);
+}
+
+/* ---------- Partido del texto ---------- */
+
+.texto-partido {
+  display: inline;
+}
+
+.texto-partido .w {
+  display: inline-block;
+  white-space: nowrap;
+  /* Aire para las colas de g, y, p cuando la palabra se desplaza. */
+  padding-block: 0.12em;
+  margin-block: -0.12em;
+}
+
+.texto-partido .c {
+  display: inline-block;
+}
+
+.texto-partido .esp {
+  display: inline-block;
+  width: 0.26em;
+}
+
+.texto-partido .w.em {
+  color: var(--color-electric-soft);
+}
+
+/* (a) Ascenso: las palabras suben en orden de lectura. */
+.ent-ascenso .texto-partido .w,
+.ent-asentado .texto-partido .w {
+  --kc: clamp(0, (var(--k, 0) - var(--th, 0)) * 2.8, 1);
+  opacity: var(--kc);
+  transform: translateY(calc((1 - var(--kc)) * 26px));
+}
+
+/* (b) Dispersión: los caracteres se juntan desde fuera. */
+.ent-dispersion .texto-partido .c {
+  --kc: clamp(0, (var(--k, 0) - var(--th, 0)) * 2.6, 1);
+  opacity: var(--kc);
+  transform: translate(
+      calc((1 - var(--kc)) * var(--jx, 0px)),
+      calc((1 - var(--kc)) * var(--jy, 0px))
+    )
+    rotate(calc((1 - var(--kc)) * var(--jr, 0deg)));
+}
+
+/* Llegadas escalonadas dentro de la banda. */
+.banda .sub {
+  --ks: clamp(0, (var(--k, 0) - 0.42) * 3, 1);
+  opacity: var(--ks);
+  transform: translateY(calc((1 - var(--ks)) * 14px));
+}
+
+.banda .cta {
+  --kb: clamp(0, (var(--k, 0) - 0.6) * 3.4, 1);
+  opacity: var(--kb);
+  transform: translateY(calc((1 - var(--kb)) * 14px));
+}
+
+.banda.ent-asentado .sub {
+  --ks: clamp(0, (var(--k, 0) - 0.66) * 4, 1);
+}
+
+.banda.ent-asentado .cta {
+  --kb: clamp(0, (var(--k, 0) - 0.78) * 5, 1);
+}
+
+/* El video vive en su propia capa de composición. */
+.capa-video {
+  transform: translateZ(0);
+  will-change: transform;
+}
+
+/* Anillo de carga honesto mientras llega el video. */
+.anillo circle {
+  transition: stroke-dashoffset 0.12s linear;
+}
+
+/* Pantallas bajas: las lecturas pequeñas no tienen sitio. */
+@media (max-height: 560px) {
+  .solo-alto {
+    display: none;
+  }
+}
+
+/* ---------- Las cinco puertas del hero estático ----------
+   Las cinco condiciones son idénticas, carácter por carácter,
+   a PUERTAS_ESTATICAS en src/lib/hero.ts. Si cambia una, cambian las dos. */
+
+.hero-seccion { height: 460svh; }
+/* El envoltorio tiene que medir lo mismo que la sección: si no, el sticky
+   no tiene recorrido y el hero se va de pantalla a mitad del scroll. */
+.escenario-scrub { display: block; height: 100%; }
+.hero-estatico { display: none; }
+
+@media (max-width: 720px),
+  (orientation: portrait) and (max-width: 1024px),
+  (orientation: portrait) and (pointer: coarse),
+  (orientation: landscape) and (pointer: coarse) and (max-height: 560px),
+  (prefers-reduced-motion: reduce) {
+  .hero-seccion { height: auto; }
+  .escenario-scrub { display: none; }
+  .hero-estatico { display: grid; }
+}
+
+/* Panel del momento interactivo: el valor inicial vive en el CSS, y el
+   bucle del sostenido lo sobrescribe. Con movimiento reducido queda armado. */
+.panel-analisis {
+  --p: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .panel-analisis {
+    --p: 1 !important;
+  }
+}
+
+/* ============================================================
+   Accesibilidad y guardas de la página
+   ============================================================ */
+
+html,
+body {
+  overflow-x: hidden;
+  overflow-x: clip;
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-electric-bright);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+/* Objetivos táctiles de 44px.
+   Aquí no se toca `display`: cambiarlo pisaba el `hidden` de Tailwind y
+   dejaba visible en el celular un botón pensado solo para pantallas grandes.
+   Los elementos que lo usan ya centran su contenido por su cuenta. */
+@media (pointer: coarse) {
+  .toque {
+    min-height: 44px;
+  }
+}
+
+/* Pausa total: animation-play-state no se hereda, así que se aplica a todo. */
+body.pausado *,
+body.pausado *::before,
+body.pausado *::after {
+  animation-play-state: paused !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .banda {
+    opacity: 1 !important;
+  }
+  .texto-partido .w,
+  .texto-partido .c,
+  .banda .sub,
+  .banda .cta {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+  * {
+    transition-delay: 0ms !important;
+  }
 }
