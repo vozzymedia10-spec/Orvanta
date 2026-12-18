@@ -27,7 +27,7 @@ export const POSTER = "/videos/hero-poster.jpg";
 export const FRAME_FINAL = "/videos/hero-ending.jpg";
 
 /** Respaldo cuando el servidor no manda Content-Length. */
-export const VIDEO_BYTES_ESTIMADOS = 7_000_000;
+export const VIDEO_BYTES_ESTIMADOS = 7_600_000;
 
 export type Entrada = "ascenso" | "dispersion" | "asentado";
 
@@ -59,7 +59,7 @@ export const BANDAS: Banda[] = [
     id: "banda-1",
     a: 0.0,
     b: 0.33,
-    velo: 0.72,
+    velo: 0.74,
     entrada: "ascenso",
     titulo: "Investigamos antes de proponer",
     subtitulo:
@@ -71,7 +71,7 @@ export const BANDAS: Banda[] = [
     id: "banda-2",
     a: 0.36,
     b: 0.64,
-    velo: 0.7,
+    velo: 0.78,
     entrada: "dispersion",
     reparto: 0.42,
     titulo: "Qué siente. Qué busca. Qué lo frena.",
@@ -81,7 +81,7 @@ export const BANDAS: Banda[] = [
     id: "banda-3",
     a: 0.68,
     b: 1.0,
-    velo: 0.72,
+    velo: 0.84,
     entrada: "asentado",
     titulo: "Entonces, y solo entonces, proponemos",
     subtitulo: "Estrategia, embudo y contenido con IA que tiene una razón de ser.",

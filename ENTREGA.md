@@ -10,28 +10,27 @@ npm run start   # servir el build
 
 ## Lo que falta poner (todo está marcado como PENDIENTE en la página)
 
-### 1. Logo · `public/brand/`
+Lo que ya está resuelto queda marcado como listo.
 
-Dos archivos, con estos nombres exactos:
+### 1. Logo · listo
 
-- `logotipo.png`, la marca completa, para el encabezado y el pie
-- `isotipo.png`, solo el símbolo, cuadrado
+Ya está puesto, en el encabezado, en el pie y como favicon. Los detalles de
+cada pieza están en `public/brand/LEEME.md`.
 
-Mientras no estén, se dibuja un isotipo provisional en SVG y el nombre en
-tipografía. La página no se rompe ni muestra imágenes caídas: el servidor
-revisa qué archivos existen antes de pedirlos.
+### 2. Video del hero · listo
 
-### 2. Video del hero · `public/videos/`
+Ya está puesto. El clip que mandaste quedó codificado en `public/videos/`:
 
-- `hero-scroll.mp4` (1080p) y `hero-scroll-720.mp4` (720p)
-- `hero-poster.jpg` (primer frame) y `hero-ending.jpg` (último frame)
+| Archivo | Para qué | Peso |
+| --- | --- | --- |
+| `hero-scroll.mp4` | 1080p, el que recorre el scroll | 7,6 MB |
+| `hero-scroll-720.mp4` | 720p, laptops angostas | 4,7 MB |
+| `hero-poster.jpg` | primer cuadro, se pinta antes del video y es el fondo del hero en teléfono | 44 KB |
+| `hero-ending.jpg` | último cuadro | 242 KB |
 
-**El intervalo de keyframes es lo que hace que el scroll no tartamudee.** Los
-comandos de ffmpeg exactos, y uno para generar un clip de prueba, están en
-`public/videos/LEEME.md`. Léelo antes de codificar.
-
-Sin el video la página se ve completa: el hero cae en un fondo dibujado con CSS
-y se muestra un aviso discreto abajo a la derecha.
+Si algún día lo cambias, los comandos exactos están en
+`public/videos/LEEME.md`. Lo que no se puede saltar es el keyframe cada 8
+cuadros: sin eso el scroll se traba.
 
 ### 3. Piezas del portafolio · `public/portafolio/`
 

@@ -387,8 +387,9 @@ export function Hero({ hayVideo = false, hayVideo720 = false, hayPoster = false 
             className="absolute inset-0 bg-cover bg-center"
           />
 
-          {/* Respaldo dibujado: el hero se ve completo aunque el video nunca llegue */}
-          {sinVideo ? <HeroFondo faltaVideo={estadoVideo === "fallo"} /> : null}
+          {/* Respaldo dibujado: el hero se ve completo aunque el video nunca llegue.
+              Con póster no hace falta, y taparía el primer cuadro real. */}
+          {sinVideo && !hayPoster ? <HeroFondo faltaVideo={estadoVideo === "fallo"} /> : null}
 
           <video
             ref={video}
@@ -525,7 +526,17 @@ export function Hero({ hayVideo = false, hayVideo720 = false, hayPoster = false 
 
       {/* ===================== El hero compuesto, sin recorrido ===================== */}
       <div className="hero-estatico relative min-h-svh place-items-center overflow-hidden px-6 py-28">
-        <HeroFondo faltaVideo={false} />
+        {/* En teléfono no se baja el video, pero sí el primer cuadro: 44 KB que
+            dejan el hero con la imagen real en vez de un fondo dibujado. */}
+        {hayPoster ? (
+          <div
+            aria-hidden
+            className="absolute inset-0 bg-cover bg-center"
+            style={{ backgroundImage: `url('${POSTER}')` }}
+          />
+        ) : (
+          <HeroFondo faltaVideo={false} />
+        )}
         <div aria-hidden className="velo-base" />
         <div aria-hidden className="absolute inset-0 grid-tech opacity-[0.28]" />
         <div
