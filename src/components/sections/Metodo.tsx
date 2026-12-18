@@ -1,97 +1,57 @@
 "use client";
 
-import { useEffect, useRef } from "react";
-import dynamic from "next/dynamic";
-import { gsap } from "@/lib/gsap";
+import { useEffect, useRef, useState } from "react";
 import { usePrefersReducedMotion } from "@/hooks/usePrefersReducedMotion";
-import { useEsEscritorio } from "@/hooks/useMediaQuery";
+import { useMediaQuery } from "@/hooks/useMediaQuery";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { Reveal } from "@/components/ui/Reveal";
 import { metodo } from "@/lib/content";
 
-const HoloNucleo = dynamic(
-  () => import("@/components/ui/HoloNucleo").then((m) => m.HoloNucleo),
-  { ssr: false },
-);
+/**
+ * El método se cuenta en video. Dos cortes del mismo montaje:
+ * el 16:9 para escritorio y el 1:1 para teléfono, donde un 16:9
+ * dejaría el texto del panel demasiado pequeño para leerlo.
+ */
+const ANCHO = {
+  video: "/videos/metodo-orvanta-16x9-1080.mp4",
+  poster: "/videos/metodo-orvanta-16x9-poster.jpg",
+};
+
+const ANGOSTO = {
+  video: "/videos/metodo-orvanta-1x1-720.mp4",
+  poster: "/videos/metodo-orvanta-1x1-poster.jpg",
+};
 
 export function Metodo() {
-  const seccion = useRef<HTMLDivElement>(null);
-  const linea = useRef<HTMLDivElement>(null);
   const reduce = usePrefersReducedMotion();
-  const escritorio = useEsEscritorio();
+  /* La misma frontera que `md:` en Tailwind, para que el corte del video
+     y la caja que lo encuadra cambien en el mismo punto. */
+  const ancho = useMediaQuery("(min-width: 768px)");
+  const fuente = ancho ? ANCHO : ANGOSTO;
 
+  const caja = useRef<HTMLDivElement>(null);
+  const [cerca, setCerca] = useState(false);
+
+  /*
+   * El archivo no se pide hasta que la sección se acerca. Dos razones:
+   * `autoplay` baja el video entero aunque esté muy por debajo del pliegue,
+   * y en el primer render el servidor todavía no sabe el ancho de pantalla,
+   * así que esperar evita bajar el corte equivocado y luego el bueno.
+   */
   useEffect(() => {
-    if (reduce) return;
-    const host = seccion.current;
-    if (!host) return;
-
-    const ctx = gsap.context(() => {
-      /* La línea que conecta los pasos se dibuja con el scroll */
-      if (linea.current) {
-        gsap.fromTo(
-          linea.current,
-          { scaleY: 0 },
-          {
-            scaleY: 1,
-            ease: "none",
-            transformOrigin: "top center",
-            scrollTrigger: {
-              trigger: host,
-              start: "top 72%",
-              end: "bottom 78%",
-              scrub: 0.5,
-            },
-          },
-        );
-      }
-
-      /* Cada paso se arma al entrar: gira, se enfoca y aterriza */
-      gsap.utils.toArray<HTMLElement>("[data-paso]").forEach((paso, i) => {
-        const lado = i % 2 === 0 ? 1 : -1;
-        gsap.fromTo(
-          paso,
-          {
-            opacity: 0,
-            y: 80,
-            z: -180,
-            rotationY: 16 * lado,
-            rotationX: -8,
-            filter: "blur(14px)",
-          },
-          {
-            opacity: 1,
-            y: 0,
-            z: 0,
-            rotationY: 0,
-            rotationX: 0,
-            filter: "blur(0px)",
-            ease: "power2.out",
-            scrollTrigger: {
-              trigger: paso,
-              start: "top 88%",
-              end: "top 52%",
-              scrub: 0.6,
-            },
-          },
-        );
-
-        /* El nodo se enciende cuando el paso queda en el centro */
-        const nodo = paso.querySelector("[data-nodo]");
-        if (nodo) {
-          gsap.to(nodo, {
-            scale: 1,
-            opacity: 1,
-            boxShadow: "0 0 0 6px rgba(11,95,255,0.14), 0 0 26px 4px rgba(61,139,255,0.65)",
-            duration: 0.5,
-            ease: "back.out(2)",
-            scrollTrigger: { trigger: paso, start: "top 72%", once: true },
-          });
-        }
-      });
-    }, host);
-
-    return () => ctx.revert();
-  }, [reduce]);
+    const el = caja.current;
+    if (!el) return;
+    const io = new IntersectionObserver(
+      (entradas) => {
+        if (!entradas.some((e) => e.isIntersecting)) return;
+        setCerca(true);
+        io.disconnect();
+      },
+      { rootMargin: "700px 0px" },
+    );
+    io.observe(el);
+    return () => io.disconnect();
+  }, []);
 
   return (
     <section id="metodo" className="relative overflow-hidden py-28 sm:py-36">
@@ -116,86 +76,60 @@ export function Metodo() {
           alineacion="centro"
         />
 
-        {/* Detalle 3D: núcleo holográfico (solo escritorio, se carga aparte) */}
-        {escritorio && !reduce ? (
-          <div className="pointer-events-none mt-10 h-48 w-full">
-            <HoloNucleo />
-          </div>
-        ) : (
-          <div className="mt-10" />
-        )}
-
-        <div ref={seccion} className="relative mt-6 [perspective:1400px]">
-          {/* Riel vertical */}
-          <div
-            aria-hidden
-            className="absolute left-[21px] top-2 bottom-10 w-px bg-line md:left-1/2 md:-translate-x-1/2"
-          >
-            <div
-              ref={linea}
-              className="h-full w-full origin-top bg-gradient-to-b from-electric-soft via-electric to-electric/0 shadow-[0_0_14px_1px_rgba(11,95,255,0.6)]"
-            />
-          </div>
-
-          <ol className="relative space-y-6 md:space-y-2">
-            {metodo.pasos.map((paso, i) => {
-              const derecha = i % 2 === 1;
-              return (
-                <li
-                  key={paso.numero}
-                  data-paso
-                  className="relative pl-14 md:grid md:grid-cols-2 md:items-center md:gap-14 md:pl-0 [transform-style:preserve-3d]"
-                >
-                  {/* Nodo */}
-                  <span
-                    data-nodo
-                    aria-hidden
-                    className="absolute left-[14px] top-9 z-10 h-3.5 w-3.5 scale-50 rounded-full border border-electric-soft/60 bg-electric opacity-40 md:left-1/2 md:-translate-x-1/2"
+        <Reveal variante="escala" className="mt-14 sm:mt-16">
+          <figure className="mx-auto max-w-4xl">
+            <div className="glass group relative overflow-hidden rounded-3xl p-2 sm:p-3">
+              <Esquinas />
+              <div
+                ref={caja}
+                className="relative aspect-square overflow-hidden rounded-2xl bg-black md:aspect-video"
+              >
+                {/*
+                  `key` fuerza un elemento nuevo al cambiar de corte: así el
+                  navegador arranca limpio en vez de recargar la fuente a
+                  mitad de reproducción.
+                */}
+                {cerca ? (
+                  <video
+                    key={fuente.video}
+                    className="h-full w-full object-cover"
+                    src={fuente.video}
+                    poster={fuente.poster}
+                    /* Sin movimiento automático: queda el póster y el control
+                       para quien quiera verlo. */
+                    autoPlay={!reduce}
+                    loop={!reduce}
+                    controls={reduce}
+                    muted
+                    playsInline
+                    preload="metadata"
+                    aria-label="El método ORVANTA, paso a paso"
                   />
+                ) : null}
+              </div>
+              <div
+                aria-hidden
+                className="pointer-events-none absolute inset-0 rounded-3xl ring-1 ring-inset ring-electric-soft/0 transition duration-700 group-hover:ring-electric-soft/20"
+              />
+            </div>
 
-                  <div className={derecha ? "md:col-start-2" : "md:col-start-1 md:row-start-1"}>
-                    <article className="glass group relative overflow-hidden rounded-2xl p-7 transition-colors duration-500 hover:border-line-strong sm:p-8">
-                      {/* Esquinas tipo holograma */}
-                      <Esquinas />
-                      <div className="flex items-baseline gap-4">
-                        <span className="font-display text-4xl font-semibold tracking-[-0.04em] text-electric-soft/25 transition-colors duration-500 group-hover:text-electric-soft/50">
-                          {paso.numero}
-                        </span>
-                        <h3 className="font-display text-xl font-medium leading-tight tracking-tight text-ink sm:text-2xl">
-                          {paso.titulo}
-                        </h3>
-                      </div>
+            {/* El video lleva el texto quemado; esta copia es la que leen
+                los lectores de pantalla y los buscadores. */}
+            <figcaption className="sr-only">
+              <ol>
+                {metodo.pasos.map((paso) => (
+                  <li key={paso.numero}>
+                    Paso {paso.numero} de 05. {paso.titulo}. {paso.resumen}{" "}
+                    {paso.detalles.join(". ")}.
+                  </li>
+                ))}
+              </ol>
+            </figcaption>
+          </figure>
+        </Reveal>
 
-                      <p className="mt-4 text-sm leading-relaxed text-muted sm:text-[0.95rem]">
-                        {paso.resumen}
-                      </p>
-
-                      <ul className="mt-6 space-y-2.5 border-t border-line pt-5">
-                        {paso.detalles.map((d) => (
-                          <li key={d} className="flex gap-3 text-sm text-muted">
-                            <span
-                              aria-hidden
-                              className="mt-[0.45rem] h-1 w-1 shrink-0 rounded-full bg-electric-bright"
-                            />
-                            <span>{d}</span>
-                          </li>
-                        ))}
-                      </ul>
-                    </article>
-                  </div>
-
-                  {/* Espacio del otro lado en escritorio */}
-                  <div className="hidden md:block" aria-hidden />
-                </li>
-              );
-            })}
-          </ol>
-        </div>
-
-        <Reveal variante="fade" className="mt-16 text-center">
-          <p className="mono-label">
-            Cada paso alimenta al siguiente · sin atajos
-          </p>
+        <Reveal variante="fade" className="mt-12 text-center">
+          <p className="mono-label">Cada paso alimenta al siguiente · sin atajos</p>
         </Reveal>
       </div>
     </section>
@@ -204,13 +138,13 @@ export function Metodo() {
 
 function Esquinas() {
   const comun =
-    "pointer-events-none absolute h-4 w-4 border-electric-soft/25 transition-colors duration-500 group-hover:border-electric-soft/70";
+    "pointer-events-none absolute z-10 h-5 w-5 border-electric-soft/25 transition-colors duration-500 group-hover:border-electric-soft/70";
   return (
     <span aria-hidden>
-      <span className={`${comun} left-3 top-3 border-l border-t`} />
-      <span className={`${comun} right-3 top-3 border-r border-t`} />
-      <span className={`${comun} bottom-3 left-3 border-b border-l`} />
-      <span className={`${comun} bottom-3 right-3 border-b border-r`} />
+      <span className={`${comun} left-4 top-4 border-l border-t`} />
+      <span className={`${comun} right-4 top-4 border-r border-t`} />
+      <span className={`${comun} bottom-4 left-4 border-b border-l`} />
+      <span className={`${comun} bottom-4 right-4 border-b border-r`} />
     </span>
   );
 }

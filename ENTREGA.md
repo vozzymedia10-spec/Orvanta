@@ -32,12 +32,34 @@ Si algún día lo cambias, los comandos exactos están en
 `public/videos/LEEME.md`. Lo que no se puede saltar es el keyframe cada 8
 cuadros: sin eso el scroll se traba.
 
-### 3. Piezas del portafolio · `public/portafolio/`
+### 3. Video del método · casi listo
+
+La lista escrita de los cinco pasos ya no está: en su lugar va el montaje que
+mandaste, en bucle, sin sonido y sin controles. Los cinco pasos siguen en el
+HTML como texto oculto, para los lectores de pantalla y los buscadores.
+
+| Archivo | Para qué | Peso |
+| --- | --- | --- |
+| `metodo-orvanta-16x9-1080.mp4` | escritorio y tablet, desde 768 px | 1,5 MB |
+| `metodo-orvanta-1x1-720.mp4` | teléfono, por debajo de 768 px | 0,46 MB |
+| `metodo-orvanta-16x9-poster.jpg` | póster de escritorio | 65 KB |
+| `metodo-orvanta-1x1-poster.jpg` | póster de teléfono | 26 KB |
+
+**PENDIENTE: el corte 1:1 lo armé yo.** De los tres archivos que pediste solo
+llegó el 16:9. El cuadrado está hecho a partir de él: el dial arriba, recortado
+en círculo, y el panel de texto debajo. Se armó así porque el 16:9 completo en
+una pantalla de teléfono deja la tipografía del panel en unos 8 px y no se lee.
+
+Cuando tengas el 1:1 original, pisa el archivo con el mismo nombre
+(`public/videos/metodo-orvanta-1x1-720.mp4`) y vuelve a construir. No hay que
+tocar código. Lo mismo con el póster, si prefieres otro cuadro.
+
+### 4. Piezas del portafolio · `public/portafolio/`
 
 Ocho espacios, cada uno con el formato que espera marcado en pantalla
 (9:16, 16:9, 1:1). Instrucciones en `public/portafolio/LEEME.md`.
 
-### 4. Datos de contacto · `src/lib/site.ts`
+### 5. Datos de contacto · `src/lib/site.ts`
 
 | Campo | Línea | Qué poner |
 | --- | --- | --- |
@@ -50,17 +72,17 @@ Ocho espacios, cada uno con el formato que espera marcado en pantalla
 
 Si `agenda` queda vacío, los botones «Agenda una llamada» bajan al formulario.
 
-### 5. Precios · `src/lib/content.ts`
+### 6. Precios · `src/lib/content.ts`
 
 Los tres paquetes tienen el precio como espacio en blanco. Busca `PENDIENTE`
 en ese archivo.
 
-### 6. El formulario · `src/app/api/contacto/route.ts`
+### 7. El formulario · `src/app/api/contacto/route.ts`
 
 Hoy valida los datos y los deja en el log del servidor. Falta conectarlo a tu
 correo o a tu CRM. Está comentado dónde.
 
-### 7. Avisos legales · `src/lib/content.ts`, al final
+### 8. Avisos legales · `src/lib/content.ts`, al final
 
 Aviso de privacidad y términos. Mientras no existan las páginas, en el pie
 aparecen como texto subrayado y no como enlaces, para que nadie haga clic a

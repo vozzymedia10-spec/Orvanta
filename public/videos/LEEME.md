@@ -81,3 +81,48 @@ La página detecta qué archivos existen leyendo la carpeta en el servidor. En
 `npm run dev` eso se vuelve a mirar en cada recarga, pero la versión de
 producción se arma una sola vez: después de copiar los videos hay que volver a
 correr `npm run build`.
+
+---
+
+## Video del método (`#metodo`)
+
+| Archivo | Qué es | Dónde se usa |
+| --- | --- | --- |
+| `metodo-orvanta-16x9-1080.mp4` | Montaje original, 1920×1080, 15 s, 1,5 MB | Pantallas de 768 px o más |
+| `metodo-orvanta-1x1-720.mp4` | Recorte cuadrado, 720×720, 15 s, 0,46 MB | Pantallas de menos de 768 px |
+| `metodo-orvanta-16x9-poster.jpg` | Primer cuadro del 16:9 | Póster de escritorio |
+| `metodo-orvanta-1x1-poster.jpg` | Primer cuadro del 1:1 | Póster de teléfono |
+
+El video se reproduce en bucle, en silencio y sin controles. Con
+`prefers-reduced-motion` no arranca solo: queda el póster y los controles.
+
+### PENDIENTE: el corte 1:1 es derivado, no original
+
+Solo llegó el montaje 16:9. El cuadrado se armó aquí a partir de él:
+el dial se recorta en círculo y se coloca arriba, y el panel de texto
+debajo, para que el texto siga siendo legible en teléfono. Un 16:9
+completo en una pantalla de 350 px deja la tipografía del panel en unos
+8 px, ilegible.
+
+Cuando exista el 1:1 original, se reemplaza el archivo con el mismo
+nombre y no hay que tocar código.
+
+Receta usada:
+
+```bash
+ffmpeg -i origen-16x9.mp4 -filter_complex "\
+[0:v]crop=960:960:10:60,scale=264:264,format=rgba,\
+geq=r='r(X,Y)':g='g(X,Y)':b='b(X,Y)':\
+a='255*clip((132-hypot(X-131.5,Y-131.5))/30,0,1)'[dial];\
+[0:v]crop=950:610:930:240,scale=684:439,format=rgba,\
+geq=r='r(X,Y)':g='g(X,Y)':b='b(X,Y)':\
+a='255*min(1,min(min(X,W-1-X),min(Y,H-1-Y))/30)'[panel];\
+color=c=0x000000:s=720x720:r=30:d=15.0[bg];\
+[bg][dial]overlay=228:4[a];\
+[a][panel]overlay=18:262,format=yuv420p[out]" \
+  -map "[out]" -r 30 -c:v libx264 -crf 25 -preset medium \
+  -profile:v high -level 4.0 -pix_fmt yuv420p -g 60 \
+  -movflags +faststart -an metodo-orvanta-1x1-720.mp4
+```
+
+Ojo con `color=`: sin `d=` la fuente es infinita y el archivo crece sin fin.
