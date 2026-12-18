@@ -34,22 +34,27 @@ cuadros: sin eso el scroll se traba.
 
 ### 3. Video "Los seis errores" · listo
 
-Va justo antes del método, de borde a borde. En escritorio ocupa el alto de la
-ventana; en teléfono, el ancho completo con alto 16:9.
+Va justo antes del método, de borde a borde. Ocupa el alto de la ventana en
+pantallas apaisadas; en teléfono y tablet de pie mantiene el ancho completo
+con alto 16:9, para no recortar el texto de los costados.
 
-| Archivo | Peso |
-| --- | --- |
-| `orvanta_seis_errores_720p_con_voz.mp4` | 6,7 MB |
-| `orvanta_seis_errores_portada.jpg` | 53 KB |
+Se guardan tres copias y el navegador baja **una sola**, la que corresponde a
+su pantalla: 720p (7,6 MB) en teléfonos, 1080p (19,2 MB) en escritorio normal
+y 1440p (25,8 MB) en retina y monitores grandes.
 
-Lleva voz, así que intenta sonar solo. Los navegadores bloquean el autoplay con
-sonido, de modo que empieza en silencio y se activa en la primera interacción
-real (clic, toque o tecla). El botón de la esquina manda: si silencias a mano,
-no se vuelve a activar solo. Detalles en `public/videos/LEEME.md`.
+No hay versión 4K porque el máster que llegó es de 1112×624: un archivo de 4K
+pesaría unos 50 MB y no mostraría un detalle más. Si exportas el proyecto a
+1080p nativo o más, se vuelve a codificar y se gana nitidez de verdad.
 
-Un aviso: un video a pantalla completa que empieza a hablar sin que se lo pidan
-molesta a parte de la gente y puede subir el rebote. Si quieres, se cambia a
-que arranque en silencio y suene solo al pulsar el botón.
+Lleva voz, así que intenta sonar solo. Los navegadores bloquean el autoplay
+con sonido, de modo que empieza en silencio y se activa en la primera
+interacción real (clic, toque o tecla). El botón de la esquina manda: si
+silencias a mano, no se vuelve a activar solo. Detalles en
+`public/videos/LEEME.md`.
+
+Un aviso: un video a pantalla completa que empieza a hablar sin que se lo
+pidan molesta a parte de la gente y puede subir el rebote. Si quieres, se
+cambia a que arranque en silencio y suene solo al pulsar el botón.
 
 ### 4. Video del método · casi listo
 

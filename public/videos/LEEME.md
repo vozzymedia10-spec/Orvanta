@@ -131,26 +131,51 @@ Ojo con `color=`: sin `d=` la fuente es infinita y el archivo crece sin fin.
 
 ## Video "Los seis errores" (`#errores`)
 
-| Archivo | Qué es | Peso |
-| --- | --- | --- |
-| `orvanta_seis_errores_720p_con_voz.mp4` | 1280×720, 58,6 s, con voz | 6,7 MB |
-| `orvanta_seis_errores_portada.jpg` | póster mientras carga | 53 KB |
+Tres copias del mismo montaje. El navegador baja **una sola**: la más pequeña
+que todavía cubre los píxeles reales de esa pantalla.
 
-El original venía en 1112×624 y 19 MB. Se escaló a 720p exacto (16:9) y se
-volvió a comprimir: mismo metraje, una tercera parte del peso.
+| Archivo | Para qué pantalla | Peso |
+| --- | --- | --- |
+| `orvanta_seis_errores_720p_con_voz.mp4` | teléfonos y portátiles de 1280 | 7,6 MB |
+| `orvanta_seis_errores_1080p_con_voz.mp4` | tablets y escritorio normal | 19,2 MB |
+| `orvanta_seis_errores_1440p_con_voz.mp4` | retina y monitores grandes | 25,8 MB |
+| `orvanta_seis_errores_portada.jpg` | póster, 1920×1080 | 118 KB |
+
+El corte se decide en `SeisErrores.tsx`: ancho de la ventana por la densidad
+de pantalla, con `cover` el alto manda en ventanas apaisadas.
+
+### Por qué no hay 4K
+
+El máster que llegó es de **1112×624**. A 2560 de ancho ya se está
+interpolando: el archivo de 4K pesaría unos 50 MB y no enseñaría ni un detalle
+más, porque en el original no está. Si exportas el proyecto a 1080p nativo o
+más, se vuelve a codificar y ahí sí se gana nitidez de verdad.
+
+Lo que sí se hizo para que no se vea borroso: quitar el ruido de compresión
+antes de escalar, escalar con lanczos en vez del escalado del navegador, y un
+realce suave de bordes. El texto y los marcos quedan definidos, sin halos.
 
 ```bash
-ffmpeg -i origen.mp4 \
-  -vf "scale=1280:720:force_original_aspect_ratio=increase,crop=1280:720,setsar=1" \
-  -c:v libx264 -crf 26 -preset medium -profile:v high -level 4.0 \
-  -pix_fmt yuv420p -g 60 -c:a aac -b:a 96k -ac 2 -movflags +faststart \
-  orvanta_seis_errores_720p_con_voz.mp4
+# Un escalón; cambiar ANCHO:ALTO, CRF y el realce según la tabla
+#   720p  -> 1280:720   crf 25  realce 0.5
+#   1080p -> 1920:1080  crf 23  realce 0.6
+#   1440p -> 2560:1440  crf 24  realce 0.7
+ffmpeg -i origen.mp4 -vf "hqdn3d=1.5:1:4:4,\
+scale=ANCHO:ALTO:flags=lanczos+accurate_rnd+full_chroma_int,\
+unsharp=3:3:REALCE:3:3:0,setsar=1" \
+  -c:v libx264 -crf CRF -preset medium -profile:v high -level 4.2 \
+  -pix_fmt yuv420p -g 60 -c:a aac -b:a 96k -ac 2 \
+  -movflags +faststart -y salida.mp4
 ```
 
 Cómo se comporta en la página:
 
-- De borde a borde. En escritorio ocupa el alto de la ventana; en teléfono
-  mantiene el ancho completo y el alto sale de la proporción 16:9.
+- De borde a borde. Ocupa el alto de la ventana solo si la ventana es
+  apaisada; en una alta y estrecha (teléfono, tablet de pie) mantiene el ancho
+  completo con alto 16:9, porque `cover` en una caja vertical recortaría el
+  texto de los costados del montaje.
+- Empieza a bajar cuando la sección queda a pantalla y media, no al abrir la
+  página: así no compite con el video del inicio.
 - Arranca desde el segundo cero cada vez que la sección entra en pantalla, y
   se detiene al salir, para que la voz no siga sonando sobre otra sección.
 - Intenta sonar desde el principio. Los navegadores casi siempre lo bloquean,

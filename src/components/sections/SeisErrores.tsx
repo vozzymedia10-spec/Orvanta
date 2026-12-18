@@ -1,10 +1,48 @@
 "use client";
 
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState, useSyncExternalStore } from "react";
 import { usePrefersReducedMotion } from "@/hooks/usePrefersReducedMotion";
 
-const VIDEO = "/videos/orvanta_seis_errores_720p_con_voz.mp4";
 const PORTADA = "/videos/orvanta_seis_errores_portada.jpg";
+
+/**
+ * Tres copias del mismo montaje. Se baja una sola: la más pequeña que
+ * todavía cubre los píxeles reales de la pantalla, para que no se vea
+ * borroso en un monitor grande ni pese de más en un teléfono.
+ */
+const FUENTES = [
+  { hasta: 1366, src: "/videos/orvanta_seis_errores_720p_con_voz.mp4" },
+  { hasta: 2048, src: "/videos/orvanta_seis_errores_1080p_con_voz.mp4" },
+  { hasta: Infinity, src: "/videos/orvanta_seis_errores_1440p_con_voz.mp4" },
+] as const;
+
+/* Solo se va a pantalla completa en ventanas apaisadas. En una alta y
+   estrecha, `object-fit: cover` recortaría el texto de los costados. */
+const PANTALLA_COMPLETA = "(min-width: 768px) and (min-aspect-ratio: 4/3)";
+
+/** Ancho de video, en píxeles reales, que hace falta para no interpolar. */
+function fuenteParaLaPantalla() {
+  const dpr = Math.min(window.devicePixelRatio || 1, 2);
+  const completa = window.matchMedia(PANTALLA_COMPLETA).matches;
+  /* Con `cover` sobre una caja apaisada manda el alto: el video se amplía
+     hasta taparla y sobra por los lados. */
+  const anchoCss = completa
+    ? Math.max(window.innerWidth, (window.innerHeight * 16) / 9)
+    : window.innerWidth;
+  const necesario = anchoCss * dpr;
+  return (FUENTES.find((f) => necesario <= f.hasta) ?? FUENTES[2]).src;
+}
+
+/* `useSyncExternalStore` devuelve una cadena, que se compara por valor: no
+   hace falta memorizarla y no hay desajuste con el HTML del servidor. */
+function suscribirAPantalla(alCambiar: () => void) {
+  window.addEventListener("resize", alCambiar);
+  window.addEventListener("orientationchange", alCambiar);
+  return () => {
+    window.removeEventListener("resize", alCambiar);
+    window.removeEventListener("orientationchange", alCambiar);
+  };
+}
 
 /** Lo que dice el video, en texto, para lectores de pantalla y buscadores. */
 const ERRORES = [
@@ -32,6 +70,14 @@ export function SeisErrores() {
   const reduce = usePrefersReducedMotion();
   const seccion = useRef<HTMLElement>(null);
   const video = useRef<HTMLVideoElement>(null);
+  const fuente = useSyncExternalStore(
+    suscribirAPantalla,
+    fuenteParaLaPantalla,
+    () => null,
+  );
+  /* El archivo pesa: se empieza a bajar cuando la sección se acerca, no al
+     abrir la página, para no competir con el video del inicio. */
+  const [cerca, setCerca] = useState(false);
   /* Si el usuario silencia a mano, no se le vuelve a subir el volumen solo. */
   const quiereSonido = useRef(true);
   const [conSonido, setConSonido] = useState(false);
@@ -59,15 +105,6 @@ export function SeisErrores() {
     }
   }, []);
 
-  /* El estado del botón lo manda el elemento, no al revés. */
-  useEffect(() => {
-    const v = video.current;
-    if (!v) return;
-    const sincronizar = () => setConSonido(!v.muted);
-    v.addEventListener("volumechange", sincronizar);
-    return () => v.removeEventListener("volumechange", sincronizar);
-  }, []);
-
   /* Entra en pantalla: arranca desde el principio. Sale: se detiene, para
      que la voz no siga sonando sobre otra sección. */
   useEffect(() => {
@@ -87,7 +124,26 @@ export function SeisErrores() {
     );
     io.observe(host);
     return () => io.disconnect();
-  }, [reduce, reproducir]);
+    /* `fuente` y `cerca` cambian el elemento de video: hay que volver a
+       observar para que el nuevo arranque si la sección ya está a la vista. */
+  }, [reduce, reproducir, fuente, cerca]);
+
+  /* Se adelanta a la llegada: pide el archivo con una pantalla y media de
+     margen, tiempo de sobra mientras se recorre el inicio. */
+  useEffect(() => {
+    const host = seccion.current;
+    if (!host) return;
+    const io = new IntersectionObserver(
+      (entradas) => {
+        if (!entradas.some((e) => e.isIntersecting)) return;
+        setCerca(true);
+        io.disconnect();
+      },
+      { rootMargin: "1500px 0px" },
+    );
+    io.observe(host);
+    return () => io.disconnect();
+  }, []);
 
   /* Primera interacción con la página: se le quita el silencio. */
   useEffect(() => {
@@ -160,11 +216,12 @@ export function SeisErrores() {
     >
       <h2 className="sr-only">Los seis errores</h2>
 
-      <div className="relative aspect-video w-full overflow-hidden md:aspect-auto md:h-svh">
+      <div className="lienzo-errores relative w-full overflow-hidden">
         <video
+          key={fuente ?? "sin-fuente"}
           ref={video}
           className="absolute inset-0 h-full w-full object-cover"
-          src={VIDEO}
+          src={cerca && fuente ? fuente : undefined}
           poster={PORTADA}
           autoPlay={!reduce}
           loop
@@ -172,6 +229,9 @@ export function SeisErrores() {
           playsInline
           controls={reduce}
           preload={reduce ? "metadata" : "auto"}
+          /* En el elemento, no en un efecto: al cambiar de nivel React
+             reemplaza el <video> y un escucha suelto se quedaría atrás. */
+          onVolumeChange={(e) => setConSonido(!e.currentTarget.muted)}
           aria-label="Los seis errores que hacen que un buen producto no venda"
         />
 

@@ -458,3 +458,17 @@ body.pausado *::after {
     transition-delay: 0ms !important;
   }
 }
+
+/* El video de "Los seis errores" va de borde a borde. A pantalla completa
+   solo en ventanas apaisadas: en una alta y estrecha, object-fit: cover
+   recortaría el texto de los costados del montaje. */
+.lienzo-errores {
+  aspect-ratio: 16 / 9;
+}
+
+@media (min-width: 768px) and (min-aspect-ratio: 4 / 3) {
+  .lienzo-errores {
+    aspect-ratio: auto;
+    height: 100svh;
+  }
+}
