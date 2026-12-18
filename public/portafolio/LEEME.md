@@ -5,8 +5,8 @@ el formato que espera cada uno:
 
 | Espacio | Formato |
 |---|---|
-| 1 y 5 | Video UGC vertical, 9:16 |
-| 2 y 6 | Motion graphics horizontal, 16:9 |
+| 1 y 5 | Video vertical, 9:16 |
+| 2 y 6 | Video horizontal, 16:9 |
 | 3 y 7 | Imagen con IA, cuadrada 1:1 |
 | 4 y 8 | Anuncio, 4:5 |
 

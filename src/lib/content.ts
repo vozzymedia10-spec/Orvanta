@@ -13,47 +13,6 @@ export const hero = {
   pie: "Para negocios, ecommerce y empresas",
 };
 
-export const problema = {
-  etiqueta: "El problema",
-  titulo: "Negocios que publican todos los días y aun así no venden",
-  entrada:
-    "No es falta de contenido. Es falta de criterio. Casi nadie investiga antes de producir, y entonces se publica a ciegas: mucho ruido, poca decisión de compra.",
-  sintomas: [
-    {
-      titulo: "Se publica sin saber a quién",
-      texto:
-        "El contenido le habla a «todo el mundo», que en la práctica es nadie. Sin un cliente ideal definido, el mensaje no toca ningún nervio.",
-    },
-    {
-      titulo: "Se copia a la competencia",
-      texto:
-        "Se imita el formato sin entender por qué funciona, en qué contexto y para qué tipo de público. Lo que se copia es la forma, no el motivo.",
-    },
-    {
-      titulo: "Contenido que gusta pero no convierte",
-      texto:
-        "Vistas, likes y guardados que no se traducen en conversaciones ni en ventas, porque no existe un recorrido pensado después del scroll.",
-    },
-    {
-      titulo: "Anuncios sin estrategia detrás",
-      texto:
-        "Se invierte en pauta para empujar una pieza que nunca fue diseñada para vender. El presupuesto acelera el problema en lugar de resolverlo.",
-    },
-    {
-      titulo: "Sin embudo, solo publicaciones",
-      texto:
-        "Nada conecta el descubrimiento con la consideración y el cierre. Cada pieza vive aislada y hay que empezar de cero cada semana.",
-    },
-    {
-      titulo: "Se produce mucho y se decide poco",
-      texto:
-        "La agenda se llena de entregables mientras las decisiones importantes (oferta, mensaje, canal) siguen tomándose por intuición.",
-    },
-  ],
-  cierre:
-    "ORVANTA invierte el orden: primero entender, después proponer. La investigación no es un extra del proyecto, es el punto de partida.",
-};
-
 export const metodo = {
   etiqueta: "El método ORVANTA",
   titulo: "Cinco pasos, en este orden",
@@ -100,11 +59,11 @@ export const metodo = {
       numero: "04",
       titulo: "Creación de contenido con IA",
       resumen:
-        "Producimos las piezas con flujos de IA y edición humana: imágenes, videos UGC, motion graphics y anuncios, alineados a la estrategia.",
+        "Producimos las piezas con flujos de IA y edición humana: imágenes y videos para anuncios, alineados a la estrategia.",
       detalles: [
         "Imágenes y dirección visual de marca",
-        "Videos UGC con guion basado en la investigación",
-        "Motion graphics y tipografía cinética",
+        "Videos para anuncios con guion basado en la investigación",
+        "Adaptaciones por formato y por canal",
         "Variantes de anuncios para probar",
       ],
     },
@@ -123,75 +82,6 @@ export const metodo = {
   ],
 };
 
-export const servicios = {
-  etiqueta: "Servicios",
-  titulo: "Lo que hacemos",
-  entrada:
-    "Se pueden tomar por separado, pero ganan sentido en conjunto: cada servicio se apoya en la investigación del anterior.",
-  lista: [
-    {
-      clave: "investigacion",
-      titulo: "Investigación de mercado",
-      texto:
-        "El paso que casi nadie da. Analizamos categoría, competencia y audiencia para saber qué decir antes de gastar un peso en producción.",
-      incluye: [
-        "Análisis de competencia y de mensaje",
-        "Perfil del cliente ideal",
-        "Oportunidades de posicionamiento",
-        "Informe con conclusiones y recomendaciones",
-      ],
-    },
-    {
-      clave: "estrategia",
-      titulo: "Estrategia y embudo",
-      texto:
-        "Traducimos la investigación en un plan ejecutable: mensajes, canales, etapas del embudo y qué pieza cumple qué función.",
-      incluye: [
-        "Propuesta de valor y mensajes",
-        "Diseño de embudo por etapas",
-        "Ejes y calendario de contenido",
-        "Indicadores por etapa",
-      ],
-    },
-    {
-      clave: "contenido-ia",
-      titulo: "Contenido con IA",
-      texto:
-        "Imágenes y piezas gráficas producidas con flujos de IA y criterio de dirección de arte. Volumen sin perder coherencia de marca.",
-      incluye: [
-        "Dirección visual y guía de estilo",
-        "Imágenes de producto y de marca",
-        "Piezas para redes y landing",
-        "Adaptaciones por formato y canal",
-      ],
-    },
-    {
-      clave: "video",
-      titulo: "Videos UGC y motion graphics",
-      texto:
-        "Video vertical con estética de recomendación real y gráficos en movimiento para explicar, demostrar y sostener la atención.",
-      incluye: [
-        "Guiones basados en la investigación",
-        "Videos UGC con IA y edición",
-        "Motion graphics y tipografía cinética",
-        "Subtítulos, cortes y versiones por plataforma",
-      ],
-    },
-    {
-      clave: "anuncios",
-      titulo: "Anuncios",
-      texto:
-        "Lanzamiento y optimización de campañas: estructura, públicos y pruebas de creativo, con el creativo siempre atado a la estrategia.",
-      incluye: [
-        "Estructura de campañas y públicos",
-        "Pruebas A/B de creativo y mensaje",
-        "Seguimiento y reportes",
-        "Ajustes de oferta y de pauta",
-      ],
-    },
-  ],
-};
-
 export const portafolio = {
   etiqueta: "Portafolio",
   titulo: "Trabajo reciente",
@@ -200,12 +90,12 @@ export const portafolio = {
   aviso:
     "Espacios vacíos a propósito: aquí no se muestran trabajos ni clientes que no existan todavía.",
   piezas: [
-    { id: "p1", formato: "Video UGC · 9:16", nota: "Pieza vertical", span: "alto" },
-    { id: "p2", formato: "Motion graphics · 16:9", nota: "Pieza horizontal", span: "ancho" },
+    { id: "p1", formato: "Video · 9:16", nota: "Pieza vertical", span: "alto" },
+    { id: "p2", formato: "Video · 16:9", nota: "Pieza horizontal", span: "ancho" },
     { id: "p3", formato: "Imagen con IA · 1:1", nota: "Pieza cuadrada", span: "normal" },
     { id: "p4", formato: "Anuncio · 4:5", nota: "Creativo de pauta", span: "normal" },
-    { id: "p5", formato: "Video UGC · 9:16", nota: "Pieza vertical", span: "alto" },
-    { id: "p6", formato: "Motion graphics · 16:9", nota: "Pieza horizontal", span: "ancho" },
+    { id: "p5", formato: "Video · 9:16", nota: "Pieza vertical", span: "alto" },
+    { id: "p6", formato: "Video · 16:9", nota: "Pieza horizontal", span: "ancho" },
     { id: "p7", formato: "Imagen con IA · 1:1", nota: "Pieza cuadrada", span: "normal" },
     { id: "p8", formato: "Anuncio · 4:5", nota: "Creativo de pauta", span: "normal" },
   ],
@@ -238,12 +128,12 @@ export const paquetes = {
       nombre: "Motor de contenido",
       promesa: "Estrategia y producción continua",
       descripcion:
-        "Diagnóstico más estrategia y embudo, y producción mensual de contenido con IA: imágenes, videos UGC y motion graphics alineados al plan.",
+        "Diagnóstico más estrategia y embudo, y producción mensual de contenido con IA: imágenes y videos para anuncios alineados al plan.",
       incluye: [
         "Todo lo del Diagnóstico",
         "Estrategia, embudo y calendario",
         "Producción mensual de contenido con IA",
-        "Videos UGC y motion graphics",
+        "Imágenes y videos para anuncios",
         "Revisión y ajustes periódicos",
       ],
       precio: "PENDIENTE",
@@ -289,7 +179,7 @@ export const preguntas = {
     {
       pregunta: "¿Qué significa «contenido con IA»?",
       respuesta:
-        "Usamos herramientas de IA para generar imágenes, video UGC y motion graphics, siempre con guion, dirección de arte y edición humana detrás. La IA nos da volumen y velocidad; el criterio lo pone la estrategia.",
+        "Usamos herramientas de IA para generar imágenes y videos para anuncios, siempre con guion, dirección de arte y edición humana detrás. La IA nos da volumen y velocidad; el criterio lo pone la estrategia.",
     },
     {
       pregunta: "¿El contenido hecho con IA se nota?",
@@ -349,9 +239,7 @@ export const footer = {
     {
       titulo: "Navegación",
       enlaces: [
-        { etiqueta: "El problema", href: "#problema" },
         { etiqueta: "El método", href: "#metodo" },
-        { etiqueta: "Servicios", href: "#servicios" },
         { etiqueta: "Portafolio", href: "#portafolio" },
       ],
     },

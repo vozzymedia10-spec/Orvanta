@@ -34,9 +34,7 @@ export const site = {
 } as const;
 
 export const navegacion = [
-  { etiqueta: "El problema", href: "#problema" },
   { etiqueta: "Método", href: "#metodo" },
-  { etiqueta: "Servicios", href: "#servicios" },
   { etiqueta: "Portafolio", href: "#portafolio" },
   { etiqueta: "Paquetes", href: "#paquetes" },
   { etiqueta: "Preguntas", href: "#preguntas" },
