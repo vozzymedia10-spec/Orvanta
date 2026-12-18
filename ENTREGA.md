@@ -78,10 +78,26 @@ Cuando tengas el 1:1 original, pisa el archivo con el mismo nombre
 (`public/videos/metodo-orvanta-1x1-720.mp4`) y vuelve a construir. No hay que
 tocar código. Lo mismo con el póster, si prefieres otro cuadro.
 
-### 5. Piezas del portafolio · `public/portafolio/`
+### 5. Piezas del portafolio · listo
 
-Ocho espacios, cada uno con el formato que espera marcado en pantalla
-(9:16, 16:9, 1:1). Instrucciones en `public/portafolio/LEEME.md`.
+Ya no hay cuadros vacíos. La rejilla lleva cuatro piezas reales: el video
+vertical del restaurante y el horizontal del CRM comparten fila y altura, y
+debajo van los dos anuncios cuadrados.
+
+Los dos videos van en bucle y en silencio, cada uno con un botón "Oír" en su
+esquina. Solo uno puede sonar a la vez, y al salir de pantalla se detienen.
+
+Detrás de la sección hay luces de neón difusas que laten con ritmos distintos.
+Con `prefers-reduced-motion` se quedan quietas.
+
+Para cambiar o agregar piezas, edita el arreglo `piezas` en
+`src/lib/content.ts`. Las recetas de codificación están en
+`public/portafolio/LEEME.md`.
+
+**PENDIENTE: la pieza de audio de consumo.** Ese anuncio usa el logo de una
+marca real y un modelo que no existe. Va rotulado como "pieza de concepto"
+para que nadie lo lea como una campaña encargada por esa marca. Si lo fue,
+quita esa palabra; si no, conviene dejarla.
 
 ### 6. Datos de contacto · `src/lib/site.ts`
 

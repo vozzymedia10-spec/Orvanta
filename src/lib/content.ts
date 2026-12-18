@@ -86,20 +86,46 @@ export const portafolio = {
   etiqueta: "Portafolio",
   titulo: "Trabajo reciente",
   entrada:
-    "Esta sección está preparada para recibir tus piezas. Cada espacio indica el formato que espera: sustituye el marcador por tu video o imagen y listo.",
-  aviso:
-    "Espacios vacíos a propósito: aquí no se muestran trabajos ni clientes que no existan todavía.",
+    "Piezas producidas con la investigación por delante: anuncios estáticos, video de producto y contenido vertical para redes.",
   piezas: [
-    { id: "p1", formato: "Video · 9:16", nota: "Pieza vertical", span: "alto" },
-    { id: "p2", formato: "Video · 16:9", nota: "Pieza horizontal", span: "ancho" },
-    { id: "p3", formato: "Imagen con IA · 1:1", nota: "Pieza cuadrada", span: "normal" },
-    { id: "p4", formato: "Anuncio · 4:5", nota: "Creativo de pauta", span: "normal" },
-    { id: "p5", formato: "Video · 9:16", nota: "Pieza vertical", span: "alto" },
-    { id: "p6", formato: "Video · 16:9", nota: "Pieza horizontal", span: "ancho" },
-    { id: "p7", formato: "Imagen con IA · 1:1", nota: "Pieza cuadrada", span: "normal" },
-    { id: "p8", formato: "Anuncio · 4:5", nota: "Creativo de pauta", span: "normal" },
+    {
+      id: "restaurante",
+      tipo: "video",
+      archivo: "/portafolio/restaurante-vertical.mp4",
+      poster: "/portafolio/restaurante-vertical-poster.jpg",
+      formato: "Video vertical · 9:16",
+      nota: "Restaurante · contenido para redes",
+      alt: "Video vertical de una comensal probando un plato de pasta en un restaurante",
+    },
+    {
+      id: "nexora",
+      tipo: "video",
+      archivo: "/portafolio/nexora-crm.mp4",
+      poster: "/portafolio/nexora-crm-poster.jpg",
+      formato: "Video de producto · 16:9",
+      nota: "Software CRM · pieza de lanzamiento",
+      alt: "Video de un panel de CRM en un monitor, con gráficos que cobran vida",
+    },
+    {
+      id: "clinica",
+      tipo: "imagen",
+      archivo: "/portafolio/clinica-serena.jpg",
+      formato: "Anuncio estático · 1:1",
+      nota: "Clínica estética · oferta con precio",
+      alt: "Anuncio de una clínica estética con el titular «Tu piel no necesita filtros, necesita atención»",
+    },
+    {
+      id: "audio",
+      tipo: "imagen",
+      archivo: "/portafolio/sony-xm6.jpg",
+      /* PENDIENTE: pieza de concepto, no una campaña encargada por la marca.
+         Si algún día lo fue, quita la palabra «concepto» de la nota. */
+      formato: "Anuncio estático · 1:1",
+      nota: "Audio de consumo · pieza de concepto",
+      alt: "Anuncio de unos audífonos de diadema sobre un fondo azul con efectos de luz",
+    },
   ],
-};
+} as const;
 
 export const paquetes = {
   etiqueta: "Paquetes",

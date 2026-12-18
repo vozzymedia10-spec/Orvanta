@@ -472,3 +472,37 @@ body.pausado *::after {
     height: 100svh;
   }
 }
+
+/* Luces de neón detrás del portafolio: manchas difusas que laten con ritmos
+   distintos para que el bucle no se note. Van muy suaves a propósito; el
+   protagonista es la pieza, no el fondo. */
+@keyframes neon-latido {
+  0%,
+  100% {
+    opacity: 0.1;
+  }
+  45% {
+    opacity: 0.52;
+  }
+  60% {
+    opacity: 0.34;
+  }
+}
+
+.neon {
+  position: absolute;
+  border-radius: 9999px;
+  filter: blur(60px);
+  /* Solo la opacidad: escalar obligaría a recalcular el desenfoque en cada
+     cuadro, y eso sí se nota en un teléfono. */
+  will-change: opacity;
+  animation: neon-latido var(--neon-dur, 8s) ease-in-out var(--neon-retraso, 0s)
+    infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .neon {
+    animation: none;
+    opacity: 0.22;
+  }
+}
