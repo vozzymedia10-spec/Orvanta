@@ -5,6 +5,7 @@ import { Portafolio } from "@/components/sections/Portafolio";
 import { Paquetes } from "@/components/sections/Paquetes";
 import { Preguntas } from "@/components/sections/Preguntas";
 import { Contacto } from "@/components/sections/Contacto";
+import { Juntura } from "@/components/ui/Juntura";
 import { RevealEngine } from "@/components/ui/Reveal";
 import { recursos } from "@/lib/recursos";
 
@@ -18,6 +19,7 @@ export default function Home() {
       />
       <SeisErrores />
       <Metodo />
+      <Juntura />
       <Portafolio />
       <Paquetes />
       <Preguntas />

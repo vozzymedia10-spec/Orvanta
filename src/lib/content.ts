@@ -131,7 +131,7 @@ export const paquetes = {
   etiqueta: "Paquetes",
   titulo: "Cómo trabajar con ORVANTA",
   entrada:
-    "Dos formas de entrar, según en qué punto esté tu negocio. La página web se contrata aparte.",
+    "Tres formas de entrar, según en qué punto esté tu negocio. La página web se contrata aparte, con o sin las otras dos.",
   lista: [
     {
       clave: "diagnostico",
@@ -148,7 +148,7 @@ export const paquetes = {
         "3 ángulos de mensaje",
         "Plan de 90 días",
       ],
-      nota: "Si contratas el Motor de contenido dentro de los 30 días siguientes, estos US$490 se descuentan del primer mes.",
+      nota: "Si contratas el Motor dentro de los 30 días siguientes, estos US$490 se descuentan del primer mes.",
       destacado: false,
     },
     {
@@ -173,7 +173,7 @@ export const paquetes = {
     etiqueta: "Paquete adicional",
     titulo: "Página web",
     entrada:
-      "Se contrata aparte, con o sin los paquetes de arriba. Cada opción tiene dos formas de pago: todo de una, o una entrada más una cuota mensual.",
+      "Dos tamaños, y cada uno con dos formas de pago: todo de una, o una entrada más una cuota mensual.",
     opciones: [
       {
         clave: "landing",

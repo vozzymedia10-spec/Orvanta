@@ -18,7 +18,10 @@ export function Portafolio() {
   const [sonando, setSonando] = useState<string | null>(null);
 
   return (
-    <section id="portafolio" className="relative overflow-hidden py-28 sm:py-36">
+    <section
+      id="portafolio"
+      className="relative overflow-hidden py-28 sm:py-36"
+    >
       <LucesNeon />
 
       <div className="relative mx-auto max-w-7xl px-6">
@@ -47,7 +50,11 @@ export function Portafolio() {
                 setSonando={setSonando}
               />
             </Reveal>
-            <Reveal variante="escala" retraso={0.08} className="lg:flex-[1.7778]">
+            <Reveal
+              variante="escala"
+              retraso={0.08}
+              className="lg:flex-[1.7778]"
+            >
               <TarjetaVideo
                 pieza={NEXORA}
                 formato="aspect-video"
@@ -171,7 +178,9 @@ function TarjetaImagen({ pieza }: { pieza: PiezaImagen }) {
 function Pie({ formato, nota }: { formato: string; nota: string }) {
   return (
     <figcaption className="pointer-events-none absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/90 via-black/55 to-transparent px-4 pb-4 pt-12">
-      <span className="mono-label block text-[0.6rem] text-electric-soft">{formato}</span>
+      <span className="mono-label block text-[0.6rem] text-electric-soft">
+        {formato}
+      </span>
       <span className="mt-1 block text-sm text-ink/90">{nota}</span>
     </figcaption>
   );
@@ -208,16 +217,56 @@ function Bocina({ encendida }: { encendida: boolean }) {
 /* Luces difusas que laten detrás de la rejilla. Cada una con su tamaño,
    su ritmo y su desfase, para que no se vea el bucle. */
 const LUCES = [
-  { izq: "6%", arr: "4%", d: 30, color: "var(--color-electric)", dur: 7.5, retraso: 0 },
-  { izq: "72%", arr: "0%", d: 26, color: "var(--color-electric-bright)", dur: 9.5, retraso: 1.4 },
-  { izq: "38%", arr: "36%", d: 34, color: "var(--color-electric)", dur: 11, retraso: 2.6 },
-  { izq: "2%", arr: "62%", d: 22, color: "var(--color-electric-bright)", dur: 8.5, retraso: 3.8 },
-  { izq: "80%", arr: "58%", d: 28, color: "var(--color-electric-soft)", dur: 10.5, retraso: 0.8 },
+  {
+    izq: "6%",
+    arr: "4%",
+    d: 30,
+    color: "var(--color-electric)",
+    dur: 7.5,
+    retraso: 0,
+  },
+  {
+    izq: "72%",
+    arr: "0%",
+    d: 26,
+    color: "var(--color-electric-bright)",
+    dur: 9.5,
+    retraso: 1.4,
+  },
+  {
+    izq: "38%",
+    arr: "36%",
+    d: 34,
+    color: "var(--color-electric)",
+    dur: 11,
+    retraso: 2.6,
+  },
+  {
+    izq: "2%",
+    arr: "62%",
+    d: 22,
+    color: "var(--color-electric-bright)",
+    dur: 8.5,
+    retraso: 3.8,
+  },
+  {
+    izq: "80%",
+    arr: "58%",
+    d: 28,
+    color: "var(--color-electric-soft)",
+    dur: 10.5,
+    retraso: 0.8,
+  },
 ];
 
 function LucesNeon() {
   return (
-    <div aria-hidden className="pointer-events-none absolute inset-0 overflow-hidden">
+    <div
+      aria-hidden
+      /* El degradado de los extremos evita que el fondo arranque de golpe y
+         se vea el corte entre una sección y la siguiente. */
+      className="desvanece-bordes pointer-events-none absolute inset-0 overflow-hidden"
+    >
       {LUCES.map((l) => (
         <span
           key={`${l.izq}-${l.arr}`}

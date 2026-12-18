@@ -99,6 +99,19 @@ marca real y un modelo que no existe. Va rotulado como "pieza de concepto"
 para que nadie lo lea como una campaña encargada por esa marca. Si lo fue,
 quita esa palabra; si no, conviene dejarla.
 
+### 5 bis. La laptop del fondo de paquetes · `src/lib/investigacion.ts`
+
+Detrás de los tres paquetes hay la pantalla de una laptop con una
+investigación de restaurante abierta. **Todo lo que dice ahí es inventado**:
+el nombre del local, los competidores, las búsquedas, las reseñas y el
+ticket. Por eso la propia pantalla lleva el sello «Datos de ejemplo» a la
+vista. Lo único real es la foto del plato, que sale de tu pieza de portafolio
+del restaurante (`public/paquetes/restaurante-plato.jpg`).
+
+Si algún día quieres poner ahí una investigación de verdad, cambia
+`src/lib/investigacion.ts` y quita el sello. Mientras tanto, déjalo marcado
+como ejemplo: así nadie lo lee como un caso real.
+
 ### 6. Datos de contacto · `src/lib/site.ts`
 
 | Campo | Línea | Qué poner |
