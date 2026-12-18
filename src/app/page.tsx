@@ -1,4 +1,5 @@
 import { Hero } from "@/components/sections/Hero";
+import { SeisErrores } from "@/components/sections/SeisErrores";
 import { Metodo } from "@/components/sections/Metodo";
 import { Portafolio } from "@/components/sections/Portafolio";
 import { Paquetes } from "@/components/sections/Paquetes";
@@ -15,6 +16,7 @@ export default function Home() {
         hayVideo720={recursos.heroVideo720}
         hayPoster={recursos.heroPoster}
       />
+      <SeisErrores />
       <Metodo />
       <Portafolio />
       <Paquetes />

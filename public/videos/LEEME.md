@@ -126,3 +126,38 @@ color=c=0x000000:s=720x720:r=30:d=15.0[bg];\
 ```
 
 Ojo con `color=`: sin `d=` la fuente es infinita y el archivo crece sin fin.
+
+---
+
+## Video "Los seis errores" (`#errores`)
+
+| Archivo | Qué es | Peso |
+| --- | --- | --- |
+| `orvanta_seis_errores_720p_con_voz.mp4` | 1280×720, 58,6 s, con voz | 6,7 MB |
+| `orvanta_seis_errores_portada.jpg` | póster mientras carga | 53 KB |
+
+El original venía en 1112×624 y 19 MB. Se escaló a 720p exacto (16:9) y se
+volvió a comprimir: mismo metraje, una tercera parte del peso.
+
+```bash
+ffmpeg -i origen.mp4 \
+  -vf "scale=1280:720:force_original_aspect_ratio=increase,crop=1280:720,setsar=1" \
+  -c:v libx264 -crf 26 -preset medium -profile:v high -level 4.0 \
+  -pix_fmt yuv420p -g 60 -c:a aac -b:a 96k -ac 2 -movflags +faststart \
+  orvanta_seis_errores_720p_con_voz.mp4
+```
+
+Cómo se comporta en la página:
+
+- De borde a borde. En escritorio ocupa el alto de la ventana; en teléfono
+  mantiene el ancho completo y el alto sale de la proporción 16:9.
+- Arranca desde el segundo cero cada vez que la sección entra en pantalla, y
+  se detiene al salir, para que la voz no siga sonando sobre otra sección.
+- Intenta sonar desde el principio. Los navegadores casi siempre lo bloquean,
+  así que se queda en silencio y se le quita el silencio en la primera
+  interacción de verdad (clic, toque o tecla). El scroll y la rueda también se
+  escuchan, pero no cuentan como gesto para el navegador: si el intento falla,
+  vuelve al silencio y sigue esperando.
+- El botón de la esquina manda sobre todo lo anterior. Si lo usas para
+  silenciar, no se vuelve a activar el sonido solo.
+- Con `prefers-reduced-motion` no arranca: queda el póster con los controles.

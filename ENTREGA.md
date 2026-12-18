@@ -32,7 +32,26 @@ Si algún día lo cambias, los comandos exactos están en
 `public/videos/LEEME.md`. Lo que no se puede saltar es el keyframe cada 8
 cuadros: sin eso el scroll se traba.
 
-### 3. Video del método · casi listo
+### 3. Video "Los seis errores" · listo
+
+Va justo antes del método, de borde a borde. En escritorio ocupa el alto de la
+ventana; en teléfono, el ancho completo con alto 16:9.
+
+| Archivo | Peso |
+| --- | --- |
+| `orvanta_seis_errores_720p_con_voz.mp4` | 6,7 MB |
+| `orvanta_seis_errores_portada.jpg` | 53 KB |
+
+Lleva voz, así que intenta sonar solo. Los navegadores bloquean el autoplay con
+sonido, de modo que empieza en silencio y se activa en la primera interacción
+real (clic, toque o tecla). El botón de la esquina manda: si silencias a mano,
+no se vuelve a activar solo. Detalles en `public/videos/LEEME.md`.
+
+Un aviso: un video a pantalla completa que empieza a hablar sin que se lo pidan
+molesta a parte de la gente y puede subir el rebote. Si quieres, se cambia a
+que arranque en silencio y suene solo al pulsar el botón.
+
+### 4. Video del método · casi listo
 
 La lista escrita de los cinco pasos ya no está: en su lugar va el montaje que
 mandaste, en bucle, sin sonido y sin controles. Los cinco pasos siguen en el
@@ -54,12 +73,12 @@ Cuando tengas el 1:1 original, pisa el archivo con el mismo nombre
 (`public/videos/metodo-orvanta-1x1-720.mp4`) y vuelve a construir. No hay que
 tocar código. Lo mismo con el póster, si prefieres otro cuadro.
 
-### 4. Piezas del portafolio · `public/portafolio/`
+### 5. Piezas del portafolio · `public/portafolio/`
 
 Ocho espacios, cada uno con el formato que espera marcado en pantalla
 (9:16, 16:9, 1:1). Instrucciones en `public/portafolio/LEEME.md`.
 
-### 5. Datos de contacto · `src/lib/site.ts`
+### 6. Datos de contacto · `src/lib/site.ts`
 
 | Campo | Línea | Qué poner |
 | --- | --- | --- |
@@ -72,17 +91,17 @@ Ocho espacios, cada uno con el formato que espera marcado en pantalla
 
 Si `agenda` queda vacío, los botones «Agenda una llamada» bajan al formulario.
 
-### 6. Precios · `src/lib/content.ts`
+### 7. Precios · `src/lib/content.ts`
 
 Los tres paquetes tienen el precio como espacio en blanco. Busca `PENDIENTE`
 en ese archivo.
 
-### 7. El formulario · `src/app/api/contacto/route.ts`
+### 8. El formulario · `src/app/api/contacto/route.ts`
 
 Hoy valida los datos y los deja en el log del servidor. Falta conectarlo a tu
 correo o a tu CRM. Está comentado dónde.
 
-### 8. Avisos legales · `src/lib/content.ts`, al final
+### 9. Avisos legales · `src/lib/content.ts`, al final
 
 Aviso de privacidad y términos. Mientras no existan las páginas, en el pie
 aparecen como texto subrayado y no como enlaces, para que nadie haga clic a
