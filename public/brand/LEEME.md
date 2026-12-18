@@ -1,13 +1,30 @@
-# Logo
+# Marca
 
-Pon aquí tus dos archivos con estos nombres exactos:
+## Lo que usa la página
 
-- `isotipo.png` — solo la marca, cuadrada, con fondo transparente
-- `logotipo.png` — marca más nombre, horizontal, con fondo transparente
+- `logotipo.png` — marca completa en claro, fondo transparente. Va en el
+  encabezado y en el pie.
+- `isotipo.png` — solo el símbolo, en claro, fondo transparente.
 
-Mientras no estén, la página dibuja una marca de respaldo en SVG, así que no se
-ve nada roto. En cuanto los subas, aparecen solos en la barra de navegación y en
-el pie de página.
+Están en claro porque el sitio es oscuro. Salieron del original en negro: el
+fondo blanco se quitó y el trazo se pasó a blanco conservando el degradado
+como variación de opacidad, así que el brillo metálico de la "V" y de la "A"
+y los tres trazos de circuito siguen ahí, solo que invertidos en valor.
 
-Sugerencia de tamaño: alto de 128px o más, en PNG con transparencia. Si el logo
-es claro sobre fondo oscuro, va perfecto con el diseño.
+## Las otras piezas
+
+- `logotipo-oscuro.png` y `isotipo-oscuro.png` — el original tal cual, en
+  negro, solo sin el fondo blanco. Para documentos, membretes o cualquier
+  fondo claro.
+- `isotipo-cuadrado.png` — el símbolo centrado en un lienzo cuadrado de
+  1024px, transparente. Para perfiles de redes.
+
+El favicon y el icono de iOS se generan de `src/app/icon.png` y
+`src/app/apple-icon.png`, que son el isotipo sobre un cuadro oscuro para que
+se vea también en las pestañas de navegador en tema claro.
+
+## Si cambias el logo
+
+Reemplaza el archivo con el mismo nombre y vuelve a correr `npm run build`.
+La página revisa qué archivos existen al construir; si borras `logotipo.png`,
+cae sola en una marca dibujada en SVG y nada se ve roto.

@@ -15,7 +15,7 @@ export function Footer({ logoDisponible = false }: { logoDisponible?: boolean })
       <div className="mx-auto max-w-7xl px-6 py-16 sm:py-20">
         <div className="grid gap-12 lg:grid-cols-[1.4fr_1fr_1fr_1fr]">
           <div>
-            <Logotipo disponible={logoDisponible} />
+            <Logotipo disponible={logoDisponible} alto="h-10" />
             <p className="mt-5 max-w-[34ch] text-sm leading-relaxed text-muted">
               {footer.descripcion}
             </p>

@@ -5,6 +5,8 @@ import { useState } from "react";
 type Props = {
   variante?: "completo" | "iso";
   className?: string;
+  /** Clase de altura. Va aparte para que no choque con la de por defecto. */
+  alto?: string;
   /** Lo decide el servidor: si el archivo no está, ni se pide. */
   disponible?: boolean;
 };
@@ -13,7 +15,12 @@ type Props = {
  * Usa /brand/logotipo.png e /brand/isotipo.png cuando existan.
  * Mientras no estén, cae en una marca dibujada para que nada se vea roto.
  */
-export function Logotipo({ variante = "completo", className = "", disponible = false }: Props) {
+export function Logotipo({
+  variante = "completo",
+  className = "",
+  alto = "h-7",
+  disponible = false,
+}: Props) {
   const [falla, setFalla] = useState(false);
   const archivo = variante === "iso" ? "/brand/isotipo.png" : "/brand/logotipo.png";
 
@@ -25,7 +32,7 @@ export function Logotipo({ variante = "completo", className = "", disponible = f
         src={archivo}
         alt="ORVANTA"
         onError={() => setFalla(true)}
-        className={`h-7 w-auto object-contain ${className}`}
+        className={`${alto} w-auto object-contain ${className}`}
       />
     );
   }

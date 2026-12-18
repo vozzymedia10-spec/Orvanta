@@ -35,7 +35,7 @@ export function Nav({ logoDisponible = false }: { logoDisponible?: boolean }) {
     >
       <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-6 px-6 sm:h-[72px]">
         <Link href="#inicio" className="toque flex items-center" aria-label="ORVANTA, ir al inicio">
-          <Logotipo disponible={logoDisponible} />
+          <Logotipo disponible={logoDisponible} alto="h-8 sm:h-9" />
         </Link>
 
         <ul className="hidden items-center gap-7 lg:flex">
