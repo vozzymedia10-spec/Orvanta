@@ -755,3 +755,94 @@ body.pausado *::after {
     animation: none;
   }
 }
+
+/* ---------------------------------------------------------------
+   Contacto: los tres iconos de redes y las siluetas que flotan
+   --------------------------------------------------------------- */
+
+@keyframes flota-sube {
+  0% {
+    transform: translate3d(0, 16px, 0) scale(0.94);
+    opacity: 0;
+  }
+  14% {
+    opacity: var(--flota-op, 0.14);
+  }
+  86% {
+    opacity: var(--flota-op, 0.14);
+  }
+  100% {
+    transform: translate3d(0, -52px, 0) scale(1.06);
+    opacity: 0;
+  }
+}
+
+.flota {
+  opacity: 0;
+  filter: drop-shadow(0 0 10px #0b5fff99);
+  animation: flota-sube var(--flota-dur, 16s) ease-in-out var(--flota-retraso, 0s) infinite;
+  will-change: transform, opacity;
+}
+
+/* Baja el fondo justo en la franja donde van los iconos de contacto. */
+.velo-contacto {
+  background: radial-gradient(60% 46% at 50% 56%, #030305d9 0%, #03030566 58%, transparent 82%);
+}
+
+@keyframes brillo-red {
+  0%,
+  100% {
+    opacity: 0.34;
+  }
+  50% {
+    opacity: 0.72;
+  }
+}
+
+/* El halo que hace que el icono brille sin tocar el propio PNG. */
+.icono-red::before {
+  content: "";
+  position: absolute;
+  inset: -20%;
+  border-radius: 9999px;
+  background: radial-gradient(circle, var(--brillo) 0%, transparent 68%);
+  filter: blur(18px);
+  animation: brillo-red 5.5s ease-in-out var(--brillo-retraso, 0s) infinite;
+  transition:
+    opacity 0.4s ease,
+    transform 0.5s cubic-bezier(0.2, 0.7, 0.3, 1);
+  will-change: opacity;
+}
+
+.icono-red img {
+  transition: transform 0.5s cubic-bezier(0.2, 0.7, 0.3, 1);
+}
+
+.canal-red:hover .icono-red::before,
+.canal-red:focus-visible .icono-red::before {
+  animation: none;
+  opacity: 0.95;
+  transform: scale(1.1);
+}
+
+.canal-red:hover .icono-red img,
+.canal-red:focus-visible .icono-red img {
+  transform: translateY(-5px) scale(1.06);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .flota {
+    animation: none;
+    opacity: var(--flota-op, 0.14);
+  }
+
+  .icono-red::before {
+    animation: none;
+    opacity: 0.5;
+  }
+
+  .icono-red img,
+  .canal-red:hover .icono-red img {
+    transform: none;
+  }
+}

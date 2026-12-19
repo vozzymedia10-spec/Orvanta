@@ -24,6 +24,7 @@ export default function Home() {
       <Juntura />
       <Paquetes />
       <Preguntas />
+      <Juntura />
       <Contacto />
       <RevealEngine />
     </>

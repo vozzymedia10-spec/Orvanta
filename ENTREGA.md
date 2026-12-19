@@ -135,7 +135,13 @@ sigue igual.
 | `horario` | 24 | días y horas de atención |
 | `redes` | 29 a 32 | usuario y URL de cada red |
 
-Si `agenda` queda vacío, los botones «Agenda una llamada» bajan al formulario.
+Los tres iconos de contacto salen de ahí: WhatsApp usa `whatsappNumero`
+(solo dígitos, con código de país, por ejemplo `51987654321`), Correo usa
+`email` e Instagram usa la `url` de su fila en `redes`. Mientras un dato esté
+vacío o diga PENDIENTE, ese icono se ve pero no enlaza a ninguna parte.
+
+Si `agenda` queda vacío, los botones «Agenda una llamada» bajan a la sección
+de contacto.
 
 ### 7. Precios · listo, con una duda · `src/lib/content.ts`
 
@@ -153,10 +159,21 @@ Una nota de redacción: tu lista decía «2 videos UGC con avatar». Como pedist
 que la web no hable de UGC, quedó escrito como **«2 videos con avatar al
 mes»**. Si prefieres otra palabra, dímela y la cambio.
 
-### 8. El formulario · `src/app/api/contacto/route.ts`
+### 8. El contacto · listo, a falta de tus datos
 
-Hoy valida los datos y los deja en el log del servidor. Falta conectarlo a tu
-correo o a tu CRM. Está comentado dónde.
+El formulario y las dos cajas («Por si prefieres escribir» y «Redes») ya no
+están, tal como pediste. En su lugar hay tres iconos —WhatsApp, Correo e
+Instagram— que brillan despacio y se agrandan al pasar por encima, sobre un
+fondo de corazones, likes y demás siluetas flotando en azul.
+
+Como el formulario desapareció, borré también el endpoint que lo recibía
+(`src/app/api/contacto/route.ts`) y los textos del formulario, que ya no los
+usaba nadie. Si algún día quieres el formulario de vuelta, está en el
+historial de git.
+
+**Lo que falta para que los iconos funcionen** son tres datos en
+`src/lib/site.ts`: `whatsappNumero`, `email` y la `url` de Instagram. En
+cuanto los pongas, los tres se vuelven enlaces y no hay que tocar nada más.
 
 ### 9. Avisos legales · `src/lib/content.ts`, al final
 

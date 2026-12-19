@@ -262,22 +262,7 @@ export const contacto = {
   etiqueta: "Contacto",
   titulo: "Agenda una llamada",
   entrada:
-    "Cuéntanos qué vendes y a quién crees que le vendes. En la llamada te decimos qué investigaríamos primero y por qué.",
-  formulario: {
-    nombre: "Nombre",
-    email: "Correo",
-    negocio: "Negocio o marca",
-    tipo: "Tipo de negocio",
-    tipos: ["Negocio local", "Ecommerce", "Empresa", "Otro"],
-    mensaje: "¿Qué vendes y qué te gustaría resolver?",
-    enviar: "Enviar y agendar",
-    enviando: "Enviando…",
-    exito:
-      "Mensaje recibido. Te respondemos al correo que dejaste para cerrar la fecha de la llamada.",
-    error: "No se pudo enviar. Escríbenos por WhatsApp o correo mientras lo revisamos.",
-    aviso:
-      "PENDIENTE: conectar el formulario a tu correo o CRM. Por ahora queda registrado en el servidor.",
-  },
+    "Escríbenos por donde te quede más cómodo. Cuéntanos qué vendes y a quién crees que le vendes, y en la llamada te decimos qué investigaríamos primero y por qué.",
 };
 
 export const footer = {
