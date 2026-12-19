@@ -701,3 +701,57 @@ body.pausado *::after {
     transparent 100%
   );
 }
+
+/* ---------------------------------------------------------------
+   Preguntas: el rostro de perfil y su holograma
+   --------------------------------------------------------------- */
+
+/* La cara va fuera de foco; el holograma, nítido. Esa diferencia es la que
+   hace que se lea como alguien mirando datos y no como un dibujo plano. */
+.rostro-difuso {
+  filter: blur(7px);
+  opacity: 0.55;
+}
+
+.holo-datos {
+  filter: blur(0.5px) drop-shadow(0 0 18px #0b5fff66);
+  opacity: 0.62;
+}
+
+@keyframes holo-gira {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.holo-anillo {
+  transform-box: fill-box;
+  animation: holo-gira 70s linear infinite;
+  will-change: transform;
+}
+
+/* Apaga el fondo donde van las tarjetas, para que el texto no compita. */
+.velo-preguntas {
+  background:
+    linear-gradient(
+      to right,
+      var(--color-void) 0%,
+      #030305e6 28%,
+      #03030599 46%,
+      #0303052e 64%,
+      transparent 82%
+    ),
+    linear-gradient(
+      to bottom,
+      var(--color-void) 0%,
+      transparent 16%,
+      transparent 84%,
+      var(--color-void) 100%
+    );
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .holo-anillo {
+    animation: none;
+  }
+}

@@ -21,6 +21,7 @@ export default function Home() {
       <Metodo />
       <Juntura />
       <Portafolio />
+      <Juntura />
       <Paquetes />
       <Preguntas />
       <Contacto />

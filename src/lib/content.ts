@@ -206,8 +206,6 @@ export const paquetes = {
         ],
       },
     ],
-    notaPendiente:
-      "PENDIENTE: di aquí qué cubre la cuota mensual (hosting, dominio, cambios, soporte) y si la landing en cuotas tiene algún mínimo de permanencia.",
   },
   pieDePagina:
     "¿Ninguno encaja? También armamos alcances a medida. Cuéntanos tu caso en la llamada.",

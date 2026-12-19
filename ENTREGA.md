@@ -112,6 +112,18 @@ Si algún día quieres poner ahí una investigación de verdad, cambia
 `src/lib/investigacion.ts` y quita el sello. Mientras tanto, déjalo marcado
 como ejemplo: así nadie lo lee como un caso real.
 
+### 5 ter. El rostro de las preguntas · `src/components/ui/RostroAnalista.tsx`
+
+El fondo de las preguntas frecuentes es un rostro de perfil mirando un
+holograma de datos. **Ese rostro está dibujado, no es una foto**: no tengo
+ninguna foto de perfil tuya ni de un banco de imágenes, así que lo resolví
+con una silueta muy desenfocada, que a ese tamaño y opacidad funciona.
+
+Si quieres una foto real, mándamela (de perfil, mirando hacia la izquierda,
+fondo oscuro o recortada) y la cambio: en el componente se sustituye el
+`<path>` del contorno por un `<image>` con la misma caja y el holograma
+sigue igual.
+
 ### 6. Datos de contacto · `src/lib/site.ts`
 
 | Campo | Línea | Qué poner |
@@ -130,11 +142,12 @@ Si `agenda` queda vacío, los botones «Agenda una llamada» bajan al formulario
 Ya están los dos paquetes (Diagnóstico US$490 y Motor de contenido US$990 al
 mes) y el paquete adicional de página web con sus dos formas de pago.
 
-Queda un `PENDIENTE` visible en la web, debajo de las dos opciones de página
-web: falta decir **qué cubre la cuota mensual** (hosting, dominio, cambios,
+La nota de PENDIENTE que había debajo de los paquetes ya no se muestra, tal
+como pediste. La duda sigue abierta y queda apuntada **aquí**: falta decir
+**qué cubre la cuota mensual** de la página web (hosting, dominio, cambios,
 soporte) y si la landing en cuotas tiene algún mínimo de permanencia. El
 mínimo de 12 meses solo está puesto en el sitio de hasta 5 secciones, que es
-donde lo decía tu lista.
+donde lo decía tu lista. Cuando me lo digas, lo agrego a la tercera tarjeta.
 
 Una nota de redacción: tu lista decía «2 videos UGC con avatar». Como pediste
 que la web no hable de UGC, quedó escrito como **«2 videos con avatar al

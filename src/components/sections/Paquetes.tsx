@@ -142,13 +142,7 @@ export function Paquetes() {
           </div>
         </div>
 
-        <Reveal variante="fade" className="mx-auto mt-10 max-w-3xl text-center">
-          <p className="text-xs leading-relaxed text-muted-soft">
-            {adicional.notaPendiente}
-          </p>
-        </Reveal>
-
-        <Reveal variante="fade" className="mt-8 text-center">
+        <Reveal variante="fade" className="mt-10 text-center">
           <p className="mx-auto max-w-[56ch] text-sm text-muted">
             {paquetes.pieDePagina}
           </p>
