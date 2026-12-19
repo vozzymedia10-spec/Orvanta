@@ -2,9 +2,13 @@ import { Logotipo } from "@/components/ui/Logotipo";
 import { Anio } from "@/components/ui/Anio";
 import { HuecoLinea } from "@/components/ui/Hueco";
 import { footer } from "@/lib/content";
-import { site } from "@/lib/site";
+import { enlaceCorreo, enlaceWhatsapp, puesto, site } from "@/lib/site";
 
-export function Footer({ logoDisponible = false }: { logoDisponible?: boolean }) {
+export function Footer({
+  logoDisponible = false,
+}: {
+  logoDisponible?: boolean;
+}) {
   return (
     <footer className="relative border-t border-line">
       <div
@@ -46,10 +50,30 @@ export function Footer({ logoDisponible = false }: { logoDisponible?: boolean })
             <h2 className="mono-label">Contacto</h2>
             <ul className="mt-5 space-y-3 text-sm text-muted">
               <li>
-                <HuecoLinea>{site.contacto.email}</HuecoLinea>
+                {enlaceCorreo ? (
+                  <a
+                    href={enlaceCorreo}
+                    className="toque transition-colors duration-300 hover:text-ink"
+                  >
+                    {site.contacto.email}
+                  </a>
+                ) : (
+                  <HuecoLinea>{site.contacto.email}</HuecoLinea>
+                )}
               </li>
               <li>
-                <HuecoLinea>{site.contacto.whatsapp}</HuecoLinea>
+                {enlaceWhatsapp ? (
+                  <a
+                    href={enlaceWhatsapp}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="toque transition-colors duration-300 hover:text-ink"
+                  >
+                    {site.contacto.whatsapp}
+                  </a>
+                ) : (
+                  <HuecoLinea>{site.contacto.whatsapp}</HuecoLinea>
+                )}
               </li>
               <li>
                 <HuecoLinea>{site.contacto.ciudad}</HuecoLinea>
@@ -58,9 +82,22 @@ export function Footer({ logoDisponible = false }: { logoDisponible?: boolean })
             <ul className="mt-5 flex flex-wrap gap-2">
               {site.redes.map((r) => (
                 <li key={r.nombre}>
-                  <span className="glass inline-flex rounded-full px-3 py-1.5 text-[0.72rem] text-muted">
-                    {r.nombre}
-                  </span>
+                  {/* La red solo se enlaza cuando tiene URL; si no, queda como
+                      etiqueta apagada, que un enlace muerto se siente roto. */}
+                  {puesto(r.url) ? (
+                    <a
+                      href={r.url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="toque glass inline-flex rounded-full px-3 py-1.5 text-[0.72rem] text-muted transition-colors duration-300 hover:text-ink"
+                    >
+                      {r.nombre}
+                    </a>
+                  ) : (
+                    <span className="glass inline-flex rounded-full px-3 py-1.5 text-[0.72rem] text-muted-soft">
+                      {r.nombre}
+                    </span>
+                  )}
                 </li>
               ))}
             </ul>

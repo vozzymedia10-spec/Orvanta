@@ -2,7 +2,13 @@ import { SectionHeading } from "@/components/ui/SectionHeading";
 import { Reveal } from "@/components/ui/Reveal";
 import { IconosFlotantes } from "@/components/ui/IconosFlotantes";
 import { contacto } from "@/lib/content";
-import { site } from "@/lib/site";
+import {
+  enlaceCorreo,
+  enlaceWhatsapp,
+  instagram,
+  puesto,
+  site,
+} from "@/lib/site";
 
 type Canal = {
   clave: string;
@@ -16,56 +22,48 @@ type Canal = {
   retraso: number;
 };
 
-/** Un dato está puesto cuando existe y no es uno de los espacios a completar. */
-const puesto = (v: string) => v.length > 0 && !v.startsWith("PENDIENTE");
-
-function canales(): Canal[] {
-  const numero = site.contacto.whatsappNumero;
-  const correo = site.contacto.email;
-  const instagram = site.redes.find((r) => r.nombre === "Instagram");
-
-  return [
-    {
-      clave: "whatsapp",
-      nombre: "WhatsApp",
-      icono: "/redes/whatsapp.png",
-      alt: "Escríbenos por WhatsApp",
-      brillo: "rgba(37, 211, 102, 0.55)",
-      href: puesto(numero) ? `https://wa.me/${numero}` : "",
-      detalle: puesto(site.contacto.whatsapp)
-        ? site.contacto.whatsapp
-        : "PENDIENTE: tu número",
-      retraso: 0,
-    },
-    {
-      clave: "correo",
-      nombre: "Correo",
-      icono: "/redes/gmail.png",
-      alt: "Escríbenos por correo",
-      brillo: "rgba(61, 139, 255, 0.55)",
-      href: puesto(correo) ? `mailto:${correo}` : "",
-      detalle: puesto(correo) ? correo : "PENDIENTE: tu correo",
-      retraso: 1.6,
-    },
-    {
-      clave: "instagram",
-      nombre: "Instagram",
-      icono: "/redes/instagram.png",
-      alt: "Escríbenos por Instagram",
-      brillo: "rgba(214, 73, 191, 0.55)",
-      href: instagram && puesto(instagram.url) ? instagram.url : "",
-      detalle:
-        instagram && puesto(instagram.usuario)
-          ? instagram.usuario
-          : "PENDIENTE: tu usuario",
-      retraso: 3.2,
-    },
-  ];
-}
+/** Los tres canales, leídos de un solo sitio: `src/lib/site.ts`. */
+const CANALES: Canal[] = [
+  {
+    clave: "whatsapp",
+    nombre: "WhatsApp",
+    icono: "/redes/whatsapp.png",
+    alt: `Escríbenos por WhatsApp al ${site.contacto.whatsapp}`,
+    brillo: "rgba(37, 211, 102, 0.55)",
+    href: enlaceWhatsapp,
+    detalle: puesto(site.contacto.whatsapp)
+      ? site.contacto.whatsapp
+      : "PENDIENTE: tu número",
+    retraso: 0,
+  },
+  {
+    clave: "correo",
+    nombre: "Correo",
+    icono: "/redes/gmail.png",
+    alt: `Escríbenos a ${site.contacto.email}`,
+    brillo: "rgba(61, 139, 255, 0.55)",
+    href: enlaceCorreo,
+    detalle: puesto(site.contacto.email)
+      ? site.contacto.email
+      : "PENDIENTE: tu correo",
+    retraso: 1.6,
+  },
+  {
+    clave: "instagram",
+    nombre: "Instagram",
+    icono: "/redes/instagram.png",
+    alt: `Escríbenos por Instagram, ${instagram.usuario}`,
+    brillo: "rgba(214, 73, 191, 0.55)",
+    href: puesto(instagram.url) ? instagram.url : "",
+    detalle: puesto(instagram.usuario)
+      ? instagram.usuario
+      : "PENDIENTE: tu usuario",
+    retraso: 3.2,
+  },
+];
 
 export function Contacto() {
-  const lista = canales();
-  const faltan = lista.filter((c) => !c.href).map((c) => c.nombre);
+  const faltan = CANALES.filter((c) => !c.href).map((c) => c.nombre);
 
   return (
     <section
@@ -87,7 +85,7 @@ export function Contacto() {
         />
 
         <ul className="mt-16 flex flex-wrap items-start justify-center gap-x-3 gap-y-10 sm:gap-x-16 sm:gap-y-12">
-          {lista.map((c) => (
+          {CANALES.map((c) => (
             <li key={c.clave}>
               <Reveal variante="arriba" retraso={c.retraso / 16}>
                 <CanalRed canal={c} />
@@ -143,7 +141,9 @@ function CanalRed({ canal }: { canal: Canal }) {
 
   if (!canal.href) {
     return (
-      <span className="block w-[6rem] text-center opacity-65 sm:w-[12rem]">{cuerpo}</span>
+      <span className="block w-[6rem] text-center opacity-65 sm:w-[12rem]">
+        {cuerpo}
+      </span>
     );
   }
 

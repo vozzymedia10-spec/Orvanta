@@ -124,24 +124,41 @@ fondo oscuro o recortada) y la cambio: en el componente se sustituye el
 `<path>` del contorno por un `<image>` con la misma caja y el holograma
 sigue igual.
 
-### 6. Datos de contacto · `src/lib/site.ts`
+### 6. Datos de contacto · `src/lib/site.ts` · ya enlazados
+
+Todos los datos de contacto viven en **un solo archivo**, `src/lib/site.ts`.
+Nada está repetido en otro lado: el contacto y el pie de página leen de ahí.
+
+Ya puestos, con lo que me mandaste:
+
+| Campo | Valor | Dónde se ve |
+| --- | --- | --- |
+| `email` | `holaorvanta@gmail.com` | icono de Correo y pie |
+| `whatsapp` | `+502 4069 1090` | texto que se lee en pantalla |
+| `whatsappNumero` | `50240691090` | el enlace `wa.me` (solo dígitos, con el 502 de Guatemala) |
+| `redes[0].url` | `https://www.instagram.com/orvantaagency/` | icono de Instagram y pie |
+
+Comprobado en el navegador: los tres iconos enlazan a
+`https://wa.me/50240691090`, `mailto:holaorvanta@gmail.com` y
+`https://www.instagram.com/orvantaagency/`, y en el pie el correo, el
+WhatsApp y la etiqueta de Instagram también son enlaces.
+
+El número está escrito con el código de Guatemala porque el `+502` que me
+diste es el de Guatemala. Si tu línea es de otro país, dime cuál y cambio las
+dos líneas (`whatsapp` y `whatsappNumero`).
+
+Lo que **todavía** falta en ese archivo:
 
 | Campo | Línea | Qué poner |
 | --- | --- | --- |
-| `email` | 19 | tu correo real |
-| `whatsapp` | 20 | número en formato internacional |
-| `agenda` | 26 | la URL de tu calendario (Calendly, Cal.com, lo que uses) |
-| `ciudad` | 23 | ciudad y país |
+| `ciudad` | 23 | ciudad y país (se ve en el pie) |
 | `horario` | 24 | días y horas de atención |
-| `redes` | 29 a 32 | usuario y URL de cada red |
-
-Los tres iconos de contacto salen de ahí: WhatsApp usa `whatsappNumero`
-(solo dígitos, con código de país, por ejemplo `51987654321`), Correo usa
-`email` e Instagram usa la `url` de su fila en `redes`. Mientras un dato esté
-vacío o diga PENDIENTE, ese icono se ve pero no enlaza a ninguna parte.
+| `agenda` | 26 | la URL de tu calendario (Calendly, Cal.com, lo que uses) |
+| `redes` | TikTok, LinkedIn, YouTube | usuario y URL de cada una |
 
 Si `agenda` queda vacío, los botones «Agenda una llamada» bajan a la sección
-de contacto.
+de contacto. Las redes sin URL salen en el pie como etiqueta apagada, no como
+enlace, que un enlace muerto se siente roto.
 
 ### 7. Precios · listo, con una duda · `src/lib/content.ts`
 
@@ -159,7 +176,7 @@ Una nota de redacción: tu lista decía «2 videos UGC con avatar». Como pedist
 que la web no hable de UGC, quedó escrito como **«2 videos con avatar al
 mes»**. Si prefieres otra palabra, dímela y la cambio.
 
-### 8. El contacto · listo, a falta de tus datos
+### 8. El contacto · listo
 
 El formulario y las dos cajas («Por si prefieres escribir» y «Redes») ya no
 están, tal como pediste. En su lugar hay tres iconos —WhatsApp, Correo e
@@ -171,9 +188,9 @@ Como el formulario desapareció, borré también el endpoint que lo recibía
 usaba nadie. Si algún día quieres el formulario de vuelta, está en el
 historial de git.
 
-**Lo que falta para que los iconos funcionen** son tres datos en
-`src/lib/site.ts`: `whatsappNumero`, `email` y la `url` de Instagram. En
-cuanto los pongas, los tres se vuelven enlaces y no hay que tocar nada más.
+Los tres iconos ya enlazan a tu WhatsApp, tu correo y tu Instagram (ver el
+punto 6), así que el aviso de PENDIENTE que había debajo de ellos desapareció
+solo: solo se muestra mientras falte algún dato.
 
 ### 9. Avisos legales · `src/lib/content.ts`, al final
 
