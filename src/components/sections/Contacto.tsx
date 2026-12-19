@@ -18,7 +18,6 @@ type Canal = {
   brillo: string;
   /** Vacío mientras falte el dato real: entonces el icono no enlaza a nada. */
   href: string;
-  detalle: string;
   retraso: number;
 };
 
@@ -31,9 +30,6 @@ const CANALES: Canal[] = [
     alt: `Escríbenos por WhatsApp al ${site.contacto.whatsapp}`,
     brillo: "rgba(37, 211, 102, 0.55)",
     href: enlaceWhatsapp,
-    detalle: puesto(site.contacto.whatsapp)
-      ? site.contacto.whatsapp
-      : "PENDIENTE: tu número",
     retraso: 0,
   },
   {
@@ -43,9 +39,6 @@ const CANALES: Canal[] = [
     alt: `Escríbenos a ${site.contacto.email}`,
     brillo: "rgba(61, 139, 255, 0.55)",
     href: enlaceCorreo,
-    detalle: puesto(site.contacto.email)
-      ? site.contacto.email
-      : "PENDIENTE: tu correo",
     retraso: 1.6,
   },
   {
@@ -55,9 +48,6 @@ const CANALES: Canal[] = [
     alt: `Escríbenos por Instagram, ${instagram.usuario}`,
     brillo: "rgba(214, 73, 191, 0.55)",
     href: puesto(instagram.url) ? instagram.url : "",
-    detalle: puesto(instagram.usuario)
-      ? instagram.usuario
-      : "PENDIENTE: tu usuario",
     retraso: 3.2,
   },
 ];
@@ -84,7 +74,7 @@ export function Contacto() {
           alineacion="centro"
         />
 
-        <ul className="mt-16 flex flex-wrap items-start justify-center gap-x-3 gap-y-10 sm:gap-x-16 sm:gap-y-12">
+        <ul className="mt-16 flex flex-wrap items-start justify-center gap-x-4 gap-y-10 sm:gap-x-16 sm:gap-y-12">
           {CANALES.map((c) => (
             <li key={c.clave}>
               <Reveal variante="arriba" retraso={c.retraso / 16}>
@@ -93,6 +83,12 @@ export function Contacto() {
             </li>
           ))}
         </ul>
+
+        <Reveal variante="fade" retraso={0.3} className="mt-8 text-center">
+          <p className="aviso-parpadeo mx-auto max-w-[42ch] text-[0.78rem] leading-relaxed text-electric-soft sm:text-[0.85rem]">
+            Haz clic en el icono por donde prefieras escribirnos.
+          </p>
+        </Reveal>
 
         {faltan.length > 0 ? (
           <Reveal variante="fade" className="mt-14 text-center">
@@ -129,22 +125,11 @@ function CanalRed({ canal }: { canal: Canal }) {
           className="relative block h-full w-full object-contain"
         />
       </span>
-
-      <span className="mt-4 block font-display text-[0.8rem] font-medium tracking-tight text-ink sm:mt-5 sm:text-[0.95rem]">
-        {canal.nombre}
-      </span>
-      <span className="mt-1 block text-[0.68rem] leading-snug text-muted sm:text-[0.78rem]">
-        {canal.detalle}
-      </span>
     </>
   );
 
   if (!canal.href) {
-    return (
-      <span className="block w-[6rem] text-center opacity-65 sm:w-[12rem]">
-        {cuerpo}
-      </span>
-    );
+    return <span className="block text-center opacity-65">{cuerpo}</span>;
   }
 
   return (
@@ -153,7 +138,7 @@ function CanalRed({ canal }: { canal: Canal }) {
       target={canal.href.startsWith("mailto:") ? undefined : "_blank"}
       rel={canal.href.startsWith("mailto:") ? undefined : "noopener noreferrer"}
       aria-label={canal.alt}
-      className="toque canal-red block w-[6rem] rounded-2xl text-center outline-none focus-visible:ring-2 focus-visible:ring-electric-bright/70 sm:w-[12rem]"
+      className="toque canal-red block rounded-2xl text-center outline-none focus-visible:ring-2 focus-visible:ring-electric-bright/70"
     >
       {cuerpo}
     </a>

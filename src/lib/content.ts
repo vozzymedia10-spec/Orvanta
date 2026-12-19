@@ -180,7 +180,13 @@ export const paquetes = {
         nombre: "Landing de una página",
         resumen: "Una sola página para una oferta: un camino y un botón.",
         formas: [
-          { clave: "unico", etiqueta: "Pago único", importe: "US$490", mensual: "", nota: "" },
+          {
+            clave: "unico",
+            etiqueta: "Pago único",
+            importe: "US$490",
+            mensual: "",
+            nota: "",
+          },
           {
             clave: "cuotas",
             etiqueta: "Entrada + mensualidad",
@@ -193,9 +199,16 @@ export const paquetes = {
       {
         clave: "sitio",
         nombre: "Sitio de hasta 5 secciones",
-        resumen: "Varias secciones para contar más: servicios, portafolio, preguntas.",
+        resumen:
+          "Varias secciones para contar más: servicios, portafolio, preguntas.",
         formas: [
-          { clave: "unico", etiqueta: "Pago único", importe: "US$990", mensual: "", nota: "" },
+          {
+            clave: "unico",
+            etiqueta: "Pago único",
+            importe: "US$990",
+            mensual: "",
+            nota: "",
+          },
           {
             clave: "cuotas",
             etiqueta: "Entrada + mensualidad",
@@ -285,9 +298,5 @@ export const footer = {
         { etiqueta: "Agenda una llamada", href: "#contacto" },
       ],
     },
-  ],
-  legales: [
-    { etiqueta: "PENDIENTE: Aviso de privacidad", href: "#" },
-    { etiqueta: "PENDIENTE: Términos", href: "#" },
   ],
 };

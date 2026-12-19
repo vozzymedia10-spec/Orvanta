@@ -846,3 +846,31 @@ body.pausado *::after {
     transform: none;
   }
 }
+
+/* ============================================================
+   El aviso parpadeante bajo los iconos de contacto
+   ============================================================ */
+
+@keyframes parpadeo-aviso {
+  0%,
+  100% {
+    opacity: 1;
+    text-shadow: 0 0 14px rgba(61, 139, 255, 0.45);
+  }
+  50% {
+    /* No baja más: por debajo el texto deja de leerse cómodo. */
+    opacity: 0.55;
+    text-shadow: 0 0 4px rgba(61, 139, 255, 0.15);
+  }
+}
+
+.aviso-parpadeo {
+  animation: parpadeo-aviso 2.4s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .aviso-parpadeo {
+    animation: none;
+    text-shadow: 0 0 14px rgba(61, 139, 255, 0.45);
+  }
+}

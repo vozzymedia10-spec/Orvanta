@@ -140,25 +140,23 @@ Ya puestos, con lo que me mandaste:
 
 Comprobado en el navegador: los tres iconos enlazan a
 `https://wa.me/50240691090`, `mailto:holaorvanta@gmail.com` y
-`https://www.instagram.com/orvantaagency/`, y en el pie el correo, el
-WhatsApp y la etiqueta de Instagram también son enlaces.
+`https://www.instagram.com/orvantaagency/`. Los datos **no se ven escritos**
+en ninguna parte del sitio: están solo dentro del enlace de cada icono y en la
+etiqueta que lee un lector de pantalla.
 
 El número está escrito con el código de Guatemala porque el `+502` que me
 diste es el de Guatemala. Si tu línea es de otro país, dime cuál y cambio las
 dos líneas (`whatsapp` y `whatsappNumero`).
 
-Lo que **todavía** falta en ese archivo:
+Lo que **todavía** está vacío en ese archivo, por si algún día lo quieres:
+`ciudad`, `horario`, `agenda` y las redes de TikTok, LinkedIn y YouTube.
+Ninguno se ve en la página, así que no hay nada roto ni ningún hueco a la
+vista mientras sigan en blanco.
 
-| Campo | Línea | Qué poner |
-| --- | --- | --- |
-| `ciudad` | 23 | ciudad y país (se ve en el pie) |
-| `horario` | 24 | días y horas de atención |
-| `agenda` | 26 | la URL de tu calendario (Calendly, Cal.com, lo que uses) |
-| `redes` | TikTok, LinkedIn, YouTube | usuario y URL de cada una |
-
-Si `agenda` queda vacío, los botones «Agenda una llamada» bajan a la sección
-de contacto. Las redes sin URL salen en el pie como etiqueta apagada, no como
-enlace, que un enlace muerto se siente roto.
+Nota sobre `agenda`: todos los botones «Agenda una llamada» y «Pregunta por
+la web» bajan ahora **siempre** a la sección de contacto, tal como pediste. Si
+algún día pones una URL de calendario ahí, dímelo y decidimos cuáles de esos
+botones la usan.
 
 ### 7. Precios · listo, con una duda · `src/lib/content.ts`
 
@@ -183,6 +181,12 @@ están, tal como pediste. En su lugar hay tres iconos —WhatsApp, Correo e
 Instagram— que brillan despacio y se agrandan al pasar por encima, sobre un
 fondo de corazones, likes y demás siluetas flotando en azul.
 
+Bajo los iconos no se lee ningún dato: ni el número, ni el correo, ni el
+usuario. Solo los tres iconos y, debajo, una línea pequeña que parpadea
+despacio: «Haz clic en el icono por donde prefieras escribirnos». El parpadeo
+no baja de la mitad de brillo, para que siga leyéndose, y con movimiento
+reducido se queda fijo y encendido.
+
 Como el formulario desapareció, borré también el endpoint que lo recibía
 (`src/app/api/contacto/route.ts`) y los textos del formulario, que ya no los
 usaba nadie. Si algún día quieres el formulario de vuelta, está en el
@@ -192,11 +196,20 @@ Los tres iconos ya enlazan a tu WhatsApp, tu correo y tu Instagram (ver el
 punto 6), así que el aviso de PENDIENTE que había debajo de ellos desapareció
 solo: solo se muestra mientras falte algún dato.
 
-### 9. Avisos legales · `src/lib/content.ts`, al final
+### 8 bis. El pie de página · más corto
 
-Aviso de privacidad y términos. Mientras no existan las páginas, en el pie
-aparecen como texto subrayado y no como enlaces, para que nadie haga clic a
-ninguna parte.
+Quité del pie la columna de «Contacto» que estaba a la par de «Trabajar
+juntos», y también los dos enlaces de abajo que decían PENDIENTE (aviso de
+privacidad y términos). El pie queda con el logotipo, las dos columnas de
+navegación y la línea del copyright. Ya no se ve ni un solo PENDIENTE en toda
+la página.
+
+### 9. Avisos legales · quitados del pie
+
+Los dos enlaces de aviso de privacidad y términos ya no están en el pie, tal
+como pediste. Siguen siendo algo que conviene tener si algún día corres
+anuncios o pides datos a la gente; cuando quieras esas páginas, dímelo y las
+agrego con su enlace de verdad.
 
 ## Importante al agregar archivos
 

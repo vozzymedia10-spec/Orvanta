@@ -1,8 +1,7 @@
 import { Logotipo } from "@/components/ui/Logotipo";
 import { Anio } from "@/components/ui/Anio";
-import { HuecoLinea } from "@/components/ui/Hueco";
 import { footer } from "@/lib/content";
-import { enlaceCorreo, enlaceWhatsapp, puesto, site } from "@/lib/site";
+import { site } from "@/lib/site";
 
 export function Footer({
   logoDisponible = false,
@@ -17,7 +16,7 @@ export function Footer({
       />
 
       <div className="mx-auto max-w-7xl px-6 py-16 sm:py-20">
-        <div className="grid gap-12 lg:grid-cols-[1.4fr_1fr_1fr_1fr]">
+        <div className="grid gap-12 lg:grid-cols-[1.6fr_1fr_1fr]">
           <div>
             <Logotipo disponible={logoDisponible} alto="h-10" />
             <p className="mt-5 max-w-[34ch] text-sm leading-relaxed text-muted">
@@ -45,89 +44,12 @@ export function Footer({
               </ul>
             </div>
           ))}
-
-          <div>
-            <h2 className="mono-label">Contacto</h2>
-            <ul className="mt-5 space-y-3 text-sm text-muted">
-              <li>
-                {enlaceCorreo ? (
-                  <a
-                    href={enlaceCorreo}
-                    className="toque transition-colors duration-300 hover:text-ink"
-                  >
-                    {site.contacto.email}
-                  </a>
-                ) : (
-                  <HuecoLinea>{site.contacto.email}</HuecoLinea>
-                )}
-              </li>
-              <li>
-                {enlaceWhatsapp ? (
-                  <a
-                    href={enlaceWhatsapp}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="toque transition-colors duration-300 hover:text-ink"
-                  >
-                    {site.contacto.whatsapp}
-                  </a>
-                ) : (
-                  <HuecoLinea>{site.contacto.whatsapp}</HuecoLinea>
-                )}
-              </li>
-              <li>
-                <HuecoLinea>{site.contacto.ciudad}</HuecoLinea>
-              </li>
-            </ul>
-            <ul className="mt-5 flex flex-wrap gap-2">
-              {site.redes.map((r) => (
-                <li key={r.nombre}>
-                  {/* La red solo se enlaza cuando tiene URL; si no, queda como
-                      etiqueta apagada, que un enlace muerto se siente roto. */}
-                  {puesto(r.url) ? (
-                    <a
-                      href={r.url}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="toque glass inline-flex rounded-full px-3 py-1.5 text-[0.72rem] text-muted transition-colors duration-300 hover:text-ink"
-                    >
-                      {r.nombre}
-                    </a>
-                  ) : (
-                    <span className="glass inline-flex rounded-full px-3 py-1.5 text-[0.72rem] text-muted-soft">
-                      {r.nombre}
-                    </span>
-                  )}
-                </li>
-              ))}
-            </ul>
-          </div>
         </div>
 
         <div className="mt-14 flex flex-col gap-4 border-t border-line pt-7 sm:flex-row sm:items-center sm:justify-between">
           <p className="text-xs text-muted-soft">
             © <Anio /> {site.nombre}. Todos los derechos reservados.
           </p>
-          <ul className="flex flex-wrap gap-5">
-            {footer.legales.map((l) => (
-              <li key={l.etiqueta}>
-                {/* Mientras no exista la página, no se enlaza a ninguna parte:
-                    un href="#" devolvería al inicio y eso se siente roto. */}
-                {l.href === "#" ? (
-                  <span className="text-xs text-muted-soft underline decoration-dashed decoration-line-strong underline-offset-4">
-                    {l.etiqueta}
-                  </span>
-                ) : (
-                  <a
-                    href={l.href}
-                    className="text-xs text-muted-soft underline-offset-4 transition-colors hover:text-muted hover:underline"
-                  >
-                    {l.etiqueta}
-                  </a>
-                )}
-              </li>
-            ))}
-          </ul>
         </div>
       </div>
     </footer>
